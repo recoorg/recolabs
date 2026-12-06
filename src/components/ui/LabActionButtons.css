@@ -1,0 +1,60 @@
+/*
+ * From Uiverse.io by barisdogansutcu - https://uiverse.io/barisdogansutcu/big-moose-69
+ * MIT License, Copyright (c) barisdogansutcu (Barış Doğan Sütçü)
+ * Scoped & adapted for Reco Labs 5 Lab tab buttons
+ */
+.reco-lab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 14px 5px 6px;
+  color: #ffffff;
+  text-shadow: 1px 1px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  border: 2px solid #15141a;
+  font-weight: 600;
+  border-radius: 9999px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.reco-lab-btn:active {
+  transform: scale(0.92);
+  transition: all 100ms ease;
+}
+
+.reco-lab-btn svg {
+  transition: all 0.5s ease;
+  z-index: 2;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.reco-lab-btn .reco-lab-primary {
+  transition: all 0.5s ease;
+  transition-delay: 250ms;
+}
+
+.reco-lab-btn:hover svg {
+  transform: scale(3) translate(50%);
+}
+
+.reco-lab-btn .reco-lab-hover {
+  position: absolute;
+  left: 0;
+  transform: translateX(-120%);
+  transition: all 0.5s ease;
+  z-index: 2;
+}
+
+.reco-lab-btn:hover .reco-lab-hover {
+  transform: translateX(12px);
+  transition-delay: 250ms;
+}
+
+.reco-lab-btn:hover .reco-lab-primary {
+  transform: translateX(220%);
+  transition-delay: 250ms;
+}

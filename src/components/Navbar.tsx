@@ -10,8 +10,24 @@ import { VerifiedBadge } from "@/components/VerifiedBadge"
 export function Navbar() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = React.useState(false)
-  const [bannerVisible, setBannerVisible] = React.useState(true)
+  const [bannerVisible, setBannerVisible] = React.useState(() => {
+    if (typeof window === "undefined") return true
+    try {
+      return localStorage.getItem("reco_hackathon_banner_dismissed") !== "1"
+    } catch {
+      return true
+    }
+  })
   const [currentUser, setCurrentUser] = React.useState<UserProfile | null>(() => networkApi.getCurrentUser())
+
+  const dismissBanner = () => {
+    setBannerVisible(false)
+    try {
+      localStorage.setItem("reco_hackathon_banner_dismissed", "1")
+    } catch {
+      // ignore storage errors
+    }
+  }
 
   // Close mobile menu whenever route changes
   React.useEffect(() => {
@@ -39,12 +55,8 @@ export function Navbar() {
     }
   }, [mobileOpen])
 
-  // Project & Dashboard pages have their own dedicated sidebar/dock - hide global floating navbar
-  if (
-    location.pathname.startsWith("/projects") ||
-    location.pathname.startsWith("/project") ||
-    location.pathname.startsWith("/dashboard")
-  ) {
+  // Dashboard pages have their own dedicated sidebar/dock - hide global floating navbar
+  if (location.pathname.startsWith("/dashboard")) {
     return null
   }
 
@@ -90,7 +102,7 @@ export function Navbar() {
             </div>
             <button
               type="button"
-              onClick={() => setBannerVisible(false)}
+              onClick={dismissBanner}
               aria-label="Close announcement"
               className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#3A0F6E] text-white transition-colors hover:bg-[#7543E3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFBD4F] shrink-0"
             >

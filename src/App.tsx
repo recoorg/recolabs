@@ -92,19 +92,14 @@ function GlobalOAuthListener() {
 
 function AppContent() {
   const location = useLocation()
-  const isProjects = location.pathname.startsWith("/projects") || location.pathname.startsWith("/project")
 
   return (
-    <div
-      className={`relative w-full font-sans selection:bg-[#FFBD4F] selection:text-[#15141A] bg-white ${
-        isProjects ? "h-screen overflow-hidden flex flex-col" : "min-h-screen flex flex-col justify-between"
-      }`}
-    >
-      {/* Floating Pill Navigation (Hidden automatically on /projects) */}
+    <div className="relative w-full font-sans selection:bg-[#FFBD4F] selection:text-[#15141A] bg-white min-h-screen flex flex-col justify-between">
+      {/* Floating Pill Navigation */}
       <Navbar />
 
       {/* Dynamic Route Pages with Strict Flex Constraint */}
-      <main className={`w-full ${isProjects ? "flex-1 min-h-0 flex flex-col overflow-hidden" : "flex-grow"}`}>
+      <main className="w-full flex-grow">
         <ErrorBoundary key={location.pathname}>
           <Routes>
             <Route path="/" element={<HomePage />} />

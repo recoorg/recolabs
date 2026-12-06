@@ -3,16 +3,13 @@
 import * as React from "react"
 import { Link, useLocation } from "react-router-dom"
 import { GithubIcon, DiscordIcon, TwitterIcon, WhatsAppIcon } from "@/components/icons"
+import StringLights from "@/components/ui/StringLights"
 
 export function FooterWrapper() {
   const location = useLocation()
 
-  // Hide global footer on desktop catalogue app (/projects) and Dashboard (/dashboard)
-  if (
-    location.pathname.startsWith("/projects") ||
-    location.pathname.startsWith("/project") ||
-    location.pathname.startsWith("/dashboard")
-  ) {
+  // Hide global footer on Dashboard (/dashboard)
+  if (location.pathname.startsWith("/dashboard")) {
     return null
   }
 
@@ -49,9 +46,23 @@ export function FooterWrapper() {
   return (
     <footer
       id="footer"
-      className="bg-[#210340] text-white rounded-t-[40px] sm:rounded-t-[48px] pt-16 pb-12 px-6 lg:px-16 mt-8 font-pixel"
+      className="relative overflow-hidden bg-[#210340] text-white rounded-t-[40px] sm:rounded-t-[48px] pt-24 sm:pt-28 pb-12 px-6 lg:px-16 mt-8 font-pixel"
     >
-      <div className="max-w-7xl mx-auto flex flex-col gap-12">
+      {/* Christmas String Lights draped across top of Footer */}
+      <div className="absolute top-0 inset-x-0 h-[380px] sm:h-[440px] z-0 pointer-events-auto">
+        <StringLights
+          theme="dark"
+          twinkle={true}
+          colors={["#FFBD4F", "#7543E3", "#FF4D6D", "#22C55E", "#C7A8FF"]}
+          count={26}
+          sag={0.16}
+          glow={1.15}
+          brightness={1.1}
+          wireColor="#15141A"
+        />
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto flex flex-col gap-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#3A0F6E]">
           <div className="md:col-span-5 flex flex-col gap-4">
             <Link to="/" className="flex items-center gap-3 w-fit hover:opacity-90 transition-opacity">

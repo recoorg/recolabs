@@ -15,9 +15,22 @@ import {
 } from "lucide-react"
 import { usePageMeta } from "@/hooks/usePageMeta"
 import { TimelineAnimation } from "@/components/ui/timeline-animation"
-import HalftoneReveal from "@/components/ui/HalftoneReveal"
+import "@/components/ui/LabActionButtons.css"
 
-type VaultKey = "recolabs" | "hardware" | "hacks"
+type VaultKey = "recoweb" | "cybersecurity" | "hardware" | "designers" | "gamedev"
+
+interface VaultTheme {
+  card: string
+  imageFrame: string
+  eyebrow: string
+  badge: string
+  title: string
+  desc: string
+  fileCard: string
+  fileTitle: string
+  fileMeta: string
+  activeTab: string
+}
 
 interface VaultItem {
   eyebrow: string
@@ -26,44 +39,129 @@ interface VaultItem {
   desc: string
   href: string
   files: { name: string; meta: string }[]
+  theme: VaultTheme
 }
 
 const VAULTS: Record<VaultKey, VaultItem> = {
-  recolabs: {
-    eyebrow: "PRIMARY · CORE RUNTIME",
-    lang: "Active · TypeScript",
-    title: "recoorg / recolabs",
-    desc: "Core runtime engine powering peer skill exchanges, guild directories, and live hackathon aggregation.",
+  recoweb: {
+    eyebrow: "LAB 01 · FULL-STACK & WEB SYSTEMS",
+    lang: "TypeScript · React · Edge",
+    title: "recoorg / recoweb",
+    desc: "Full-stack web engineering lab building open-source platforms, developer portals, edge APIs, and interactive WebGL/UI tools for student builders.",
     href: "https://github.com/recoorg/recolabs",
     files: [
-      { name: "src/engine/runtime.ts", meta: "Engine · 12.8 KB" },
-      { name: "ARCHITECTURE.md", meta: "Docs · 4.6 KB" },
-      { name: "package.json", meta: "Config · 1.2 KB" },
+      { name: "src/engine/runtime.ts", meta: "Core · 12.8 KB" },
+      { name: "api/network/router.ts", meta: "Edge API · REST" },
+      { name: "ui/design-tokens.css", meta: "Tailwind v4 · Tokens" },
     ],
+    theme: {
+      card: "bg-[#121215] border-[#2A2A32] text-white",
+      imageFrame: "bg-[#1A1A20] border-[#2A2A32]",
+      eyebrow: "text-[#A1A1AA]",
+      badge: "bg-[#1C1C22] border-[#32323B] text-[#E4E4E7]",
+      title: "text-white hover:text-[#D4D4D8]",
+      desc: "text-[#A1A1AA]",
+      fileCard: "bg-[#1A1A20] border-[#2E2E36] hover:border-[#52525B]",
+      fileTitle: "text-[#F4F4F5]",
+      fileMeta: "text-[#A1A1AA]",
+      activeTab: "bg-[#121215] text-white",
+    },
+  },
+  cybersecurity: {
+    eyebrow: "LAB 02 · OFFENSIVE & DEFENSIVE SECURITY",
+    lang: "Python · Rust · Assembly",
+    title: "recoorg / cyber-security",
+    desc: "Reverse engineering vaults, CTF writeups, binary analysis, network packet inspection, and ethical red-team sandboxes for curious security researchers.",
+    href: "https://github.com/recoorg",
+    files: [
+      { name: "reversing/elf-unpacker.py", meta: "Binary · Python" },
+      { name: "ctf/pwn-notes.md", meta: "Writeups · 18.4 KB" },
+      { name: "net/packet-sniffer.rs", meta: "PCAP · Rust" },
+    ],
+    theme: {
+      card: "bg-[#2A1114] border-[#5E2328] text-white",
+      imageFrame: "bg-[#1F0C0E] border-[#5E2328]",
+      eyebrow: "text-[#E6999E]",
+      badge: "bg-[#3A171B] border-[#6E2A30] text-[#F8D7DA]",
+      title: "text-white hover:text-[#F2A7AC]",
+      desc: "text-[#E0B3B6]",
+      fileCard: "bg-[#361619] border-[#63262B] hover:border-[#B5454E]",
+      fileTitle: "text-[#FDF2F2]",
+      fileMeta: "text-[#D99B9F]",
+      activeTab: "bg-[#8F2429] text-white",
+    },
   },
   hardware: {
-    eyebrow: "CAD & PCB · FIRMWARE",
-    lang: "KiCAD · C++20",
+    eyebrow: "LAB 03 · EMBEDDED, PCB & ROBOTICS",
+    lang: "KiCAD · C++20 · CAD",
     title: "recoorg / hardware-lab",
-    desc: "Open-source microcontroller schematics, RTOS firmware, and parametric 3D CAD enclosures.",
+    desc: "Open-source microcontroller schematics (ESP32, RP2040, STM32), custom 4-layer PCBs, RTOS firmware, and parametric 3D CAD enclosures for daily automation.",
     href: "https://github.com/recoorg",
     files: [
       { name: "main-board-rev2.kicad_pcb", meta: "KiCAD PCB · 4 Layers" },
       { name: "firmware/mcu-core.cpp", meta: "C++20 · RTOS" },
       { name: "case-enclosure.step", meta: "3D CAD · Parametric" },
     ],
+    theme: {
+      card: "bg-[#143030] border-[#2E6B69] text-white",
+      imageFrame: "bg-[#0F2424] border-[#2E6B69]",
+      eyebrow: "text-[#8AD3D1]",
+      badge: "bg-[#1B4040] border-[#387D7B] text-[#D7F3F2]",
+      title: "text-white hover:text-[#9CE0DE]",
+      desc: "text-[#B5DFE0]",
+      fileCard: "bg-[#193B3B] border-[#33706E] hover:border-[#5BC0BE]",
+      fileTitle: "text-[#F0FAFA]",
+      fileMeta: "text-[#8FC9C8]",
+      activeTab: "bg-[#2D7A78] text-white",
+    },
   },
-  hacks: {
-    eyebrow: "SCRIPTS · SANDBOXES",
-    lang: "GLSL · Python",
-    title: "recoorg / open-hacks",
-    desc: "Experimental WebGL2 dispersion shaders, GSAP canvas walkers, and async CLI bridges.",
+  designers: {
+    eyebrow: "LAB 04 · PRODUCT DESIGN & MOTION",
+    lang: "Figma · CSS · Shaders",
+    title: "recoorg / designers-lab",
+    desc: "Typography-driven design systems, editorial interfaces, interactive micro-animations, and open-source Figma component kits crafted by young designers.",
     href: "https://github.com/recoorg",
     files: [
-      { name: "crowd-canvas-engine.ts", meta: "GSAP + Canvas" },
-      { name: "liquid-glass-reveal.glsl", meta: "WebGL2 Shader" },
-      { name: "hack-night-terminal.py", meta: "CLI Bridge · AsyncIO" },
+      { name: "tokens/typography.json", meta: "Instrument · Geist" },
+      { name: "motion/spring-presets.ts", meta: "Physics · Motion" },
+      { name: "brand/guild-kit.fig", meta: "Figma · Components" },
     ],
+    theme: {
+      card: "bg-[#F1E7F8] border-[#CBC3D7] text-[#15141A]",
+      imageFrame: "bg-[#210340] border-[#CBC3D7]",
+      eyebrow: "text-[#5C22CA]",
+      badge: "bg-white border-[#CBC3D7] text-[#15141A]",
+      title: "text-[#15141A] hover:text-[#5C22CA]",
+      desc: "text-[#494454]",
+      fileCard: "bg-white border-[#CBC3D7] hover:border-[#7543E3]",
+      fileTitle: "text-[#15141A]",
+      fileMeta: "text-[#494454]",
+      activeTab: "bg-[#7543E3] text-white",
+    },
+  },
+  gamedev: {
+    eyebrow: "LAB 05 · ENGINES, SHADERS & PLAY",
+    lang: "Godot · Three.js · GLSL",
+    title: "recoorg / gamedev-lab",
+    desc: "Indie game prototypes, custom GLSL shaders, procedural world generation, and 48-hour game-jam builds shipped together by student game developers.",
+    href: "https://github.com/recoorg",
+    files: [
+      { name: "engine/physics-step.ts", meta: "Fixed Loop · 60Hz" },
+      { name: "shaders/water-caustics.glsl", meta: "GLSL · Fragment" },
+      { name: "levels/jam-world.tscn", meta: "Godot · Scene" },
+    ],
+    theme: {
+      card: "bg-[#194350] border-[#2E6B7E] text-white",
+      imageFrame: "bg-[#11313B] border-[#2E6B7E]",
+      eyebrow: "text-[#8EC9DB]",
+      badge: "bg-[#205363] border-[#387F95] text-[#DCF1F7]",
+      title: "text-white hover:text-[#A3D9E9]",
+      desc: "text-[#B6DCE8]",
+      fileCard: "bg-[#1E4F5E] border-[#337286] hover:border-[#63ADC4]",
+      fileTitle: "text-[#F0F9FC]",
+      fileMeta: "text-[#95C9D9]",
+      activeTab: "bg-[#194350] text-white",
+    },
   },
 }
 
@@ -76,7 +174,7 @@ export function HomePage() {
   })
 
   const timelineRef = React.useRef<HTMLDivElement>(null)
-  const [activeVault, setActiveVault] = React.useState<VaultKey>("recolabs")
+  const [activeVault, setActiveVault] = React.useState<VaultKey>("recoweb")
   const [copiedClone, setCopiedClone] = React.useState(false)
 
   const currentVault = VAULTS[activeVault]
@@ -96,9 +194,9 @@ export function HomePage() {
         {/* Hero Rectangle with Sweeping Bottom Curves */}
         <section
           ref={timelineRef}
-          className="bg-gradient-to-b from-[#210340] via-[#3A0F6E] to-[#F1E7F8] rounded-b-[48px] sm:rounded-b-[64px] border-b border-[#7543E3] pt-32 sm:pt-36 pb-16 px-6 lg:px-16"
+          className="relative overflow-hidden bg-gradient-to-b from-[#210340] via-[#3A0F6E] to-[#F1E7F8] rounded-b-[48px] sm:rounded-b-[64px] border-b border-[#7543E3] pt-32 sm:pt-36 pb-16 px-6 lg:px-16"
         >
-          <div className="max-w-5xl mx-auto flex flex-col items-center text-center gap-6">
+          <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center gap-6">
             <TimelineAnimation
               as="span"
               animationNum={0}
@@ -444,7 +542,7 @@ export function HomePage() {
       {/* Clean White Middle Band: Featured Repositories & Vaults */}
       <section id="repositories" className="bg-white text-[#15141A] py-20 lg:py-24 px-6 lg:px-16">
         <div className="max-w-7xl mx-auto flex flex-col gap-8">
-          <div className="flex flex-col items-center text-center gap-4 max-w-2xl mx-auto">
+          <div className="flex flex-col items-center text-center gap-4 max-w-5xl mx-auto">
             <span className="font-mono text-xs uppercase tracking-widest text-[#5C22CA] font-semibold">
               FEATURED REPOSITORIES &amp; VAULTS
             </span>
@@ -453,12 +551,90 @@ export function HomePage() {
             </h2>
 
             {/* Interactive Vault Switcher Pills */}
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2" role="tablist" aria-label="Repository vaults">
+            <div className="flex items-center justify-start sm:justify-center gap-2.5 pt-2 w-full overflow-x-auto flex-nowrap pb-1" role="tablist" aria-label="Reco Labs divisions">
               {(
                 [
-                  { key: "recolabs", label: "recolabs" },
-                  { key: "hardware", label: "hardware-lab" },
-                  { key: "hacks", label: "open-hacks" },
+                  {
+                    key: "recoweb",
+                    label: "Recoweb",
+                    hoverWord: "build!",
+                    activeCls: "bg-[#121215] text-white",
+                    idleCls: "bg-[#27272E] text-white/90 hover:bg-[#121215]",
+                    svg: (
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+                        <rect width="36" height="36" fill="#27272A" />
+                        <circle cx="18" cy="18" r="10" fill="none" stroke="#FFBD4F" strokeWidth="2.2" />
+                        <ellipse cx="18" cy="18" rx="4.5" ry="10" fill="none" stroke="#E4E4E7" strokeWidth="1.8" />
+                        <path d="M8 18H28" stroke="#E4E4E7" strokeWidth="1.8" />
+                        <path d="M13 13L10 18L13 23" stroke="#FFBD4F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    key: "cybersecurity",
+                    label: "Cyber Security",
+                    hoverWord: "hack!",
+                    activeCls: "bg-[#8F2429] text-white",
+                    idleCls: "bg-[#5E1D21] text-white/90 hover:bg-[#8F2429]",
+                    svg: (
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+                        <rect width="36" height="36" fill="#3A1215" />
+                        <path d="M18 7L27 10.5V17.5C27 23.2 23.1 27.6 18 29.2C12.9 27.6 9 23.2 9 17.5V10.5L18 7Z" fill="#8F2429" stroke="#F8D7DA" strokeWidth="1.8" strokeLinejoin="round" />
+                        <rect x="14.5" y="16.5" width="7" height="5.5" rx="1.2" fill="#FFBD4F" />
+                        <path d="M16 16.5V14.5C16 13.4 16.9 12.5 18 12.5C19.1 12.5 20 13.4 20 14.5V16.5" stroke="#FFBD4F" strokeWidth="1.8" strokeLinecap="round" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    key: "hardware",
+                    label: "Hardware",
+                    hoverWord: "wire!",
+                    activeCls: "bg-[#2D7A78] text-white",
+                    idleCls: "bg-[#1B4A49] text-white/90 hover:bg-[#2D7A78]",
+                    svg: (
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+                        <rect width="36" height="36" fill="#143030" />
+                        <rect x="11" y="11" width="14" height="14" rx="2.5" fill="#5BC0BE" stroke="#F0FAFA" strokeWidth="1.6" />
+                        <rect x="14.5" y="14.5" width="7" height="7" rx="1" fill="#143030" />
+                        <path d="M14 7V11M22 7V11M14 25V29M22 25V29M7 14H11M7 22H11M25 14H29M25 22H29" stroke="#FFBD4F" strokeWidth="2" strokeLinecap="round" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    key: "designers",
+                    label: "Designers",
+                    hoverWord: "craft!",
+                    activeCls: "bg-[#7543E3] text-white",
+                    idleCls: "bg-[#4F2D9E] text-white/90 hover:bg-[#7543E3]",
+                    svg: (
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+                        <rect width="36" height="36" fill="#3A0F6E" />
+                        <path d="M18 8L26 20L21.5 27H14.5L10 20L18 8Z" fill="#FFBD4F" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" />
+                        <circle cx="18" cy="17.5" r="2.2" fill="#210340" />
+                        <path d="M18 8V15.3" stroke="#210340" strokeWidth="1.6" />
+                      </svg>
+                    ),
+                  },
+                  {
+                    key: "gamedev",
+                    label: "Gamedev",
+                    hoverWord: "now!",
+                    activeCls: "bg-[#194350] text-white",
+                    idleCls: "bg-[#245A6B] text-white/95 hover:bg-[#194350]",
+                    svg: (
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true">
+                        <rect width="36" height="36" x="0" y="0" fill="#fdd835" />
+                        <path fill="#e53935" d="M38.67,42H11.52C11.27,40.62,11,38.57,11,36c0-5,0-11,0-11s1.44-7.39,3.22-9.59 c1.67-2.06,2.76-3.48,6.78-4.41c3-0.7,7.13-0.23,9,1c2.15,1.42,3.37,6.67,3.81,11.29c1.49-0.3,5.21,0.2,5.5,1.28 C40.89,30.29,39.48,38.31,38.67,42z" />
+                        <path fill="#b71c1c" d="M39.02,42H11.99c-0.22-2.67-0.48-7.05-0.49-12.72c0.83,4.18,1.63,9.59,6.98,9.79 c3.48,0.12,8.27,0.55,9.83-2.45c1.57-3,3.72-8.95,3.51-15.62c-0.19-5.84-1.75-8.2-2.13-8.7c0.59,0.66,3.74,4.49,4.01,11.7 c0.03,0.83,0.06,1.72,0.08,2.66c4.21-0.15,5.93,1.5,6.07,2.35C40.68,33.85,39.8,38.9,39.02,42z" />
+                        <path fill="#212121" d="M35,27.17c0,3.67-0.28,11.2-0.42,14.83h-2C32.72,38.42,33,30.83,33,27.17 c0-5.54-1.46-12.65-3.55-14.02c-1.65-1.08-5.49-1.48-8.23-0.85c-3.62,0.83-4.57,1.99-6.14,3.92L15,16.32 c-1.31,1.6-2.59,6.92-3,8.96v10.8c0,2.58,0.28,4.61,0.54,5.92H10.5c-0.25-1.41-0.5-3.42-0.5-5.92l0.02-11.09 c0.15-0.77,1.55-7.63,3.43-9.94l0.08-0.09c1.65-2.03,2.96-3.63,7.25-4.61c3.28-0.76,7.67-0.25,9.77,1.13 C33.79,13.6,35,22.23,35,27.17z" />
+                        <path fill="#01579b" d="M17.165,17.283c5.217-0.055,9.391,0.283,9,6.011c-0.391,5.728-8.478,5.533-9.391,5.337 c-0.913-0.196-7.826-0.043-7.696-5.337C9.209,18,13.645,17.32,17.165,17.283z" />
+                        <path fill="#212121" d="M40.739,37.38c-0.28,1.99-0.69,3.53-1.22,4.62h-2.43c0.25-0.19,1.13-1.11,1.67-4.9 c0.57-4-0.23-11.79-0.93-12.78c-0.4-0.4-2.63-0.8-4.37-0.89l0.1-1.99c1.04,0.05,4.53,0.31,5.71,1.49 C40.689,24.36,41.289,33.53,40.739,37.38z" />
+                        <path fill="#81d4fa" d="M10.154,20.201c0.261,2.059-0.196,3.351,2.543,3.546s8.076,1.022,9.402-0.554 c1.326-1.576,1.75-4.365-0.891-5.267C19.336,17.287,12.959,16.251,10.154,20.201z" />
+                        <path fill="#212121" d="M17.615,29.677c-0.502,0-0.873-0.03-1.052-0.069c-0.086-0.019-0.236-0.035-0.434-0.06 c-5.344-0.679-8.053-2.784-8.052-6.255c0.001-2.698,1.17-7.238,8.986-7.32l0.181-0.002c3.444-0.038,6.414-0.068,8.272,1.818 c1.173,1.191,1.712,3,1.647,5.53c-0.044,1.688-0.785,3.147-2.144,4.217C22.785,29.296,19.388,29.677,17.615,29.677z M17.086,17.973 c-7.006,0.074-7.008,4.023-7.008,5.321c-0.001,3.109,3.598,3.926,6.305,4.27c0.273,0.035,0.48,0.063,0.601,0.089 c0.563,0.101,4.68,0.035,6.855-1.732c0.865-0.702,1.299-1.57,1.326-2.653c0.051-1.958-0.301-3.291-1.073-4.075 c-1.262-1.281-3.834-1.255-6.825-1.222L17.086,17.973z" />
+                        <path fill="#e1f5fe" d="M15.078,19.043c1.957-0.326,5.122-0.529,4.435,1.304c-0.489,1.304-7.185,2.185-7.185,0.652 C12.328,19.467,15.078,19.043,15.078,19.043z" />
+                      </svg>
+                    ),
+                  },
                 ] as const
               ).map((tab) => {
                 const active = activeVault === tab.key
@@ -469,13 +645,13 @@ export function HomePage() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveVault(tab.key)}
-                    className={
-                      active
-                        ? "rounded-full bg-[#7543E3] text-white px-6 py-2 font-mono text-xs sm:text-sm font-semibold transition-colors"
-                        : "rounded-full bg-[#F2EBF9] border border-[#CBC3D7] text-[#15141A] px-6 py-2 font-mono text-xs sm:text-sm font-semibold transition-colors hover:bg-[#EDE5F3]"
-                    }
+                    className={`reco-lab-btn whitespace-nowrap shrink-0 font-mono text-xs sm:text-sm ${
+                      active ? tab.activeCls : tab.idleCls
+                    }`}
                   >
-                    {tab.label}
+                    {tab.svg}
+                    <span className="reco-lab-hover">{tab.hoverWord}</span>
+                    <span className="reco-lab-primary">{tab.label}</span>
                   </button>
                 )
               })}
@@ -483,26 +659,15 @@ export function HomePage() {
           </div>
 
           {/* Rounded Bordered Showcase Container */}
-          <div className="rounded-3xl bg-[#F1E7F8] border border-[#CBC3D7] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div
+            className={`rounded-3xl border p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-colors duration-200 ${currentVault.theme.card}`}
+          >
             <div className="lg:col-span-5">
-              <div
-                className="rounded-2xl bg-[#210340] border border-[#CBC3D7] overflow-hidden h-72 relative"
-                aria-label="Reco Labs hardware workbench and firmware schematic illustration"
-              >
-                <HalftoneReveal
-                  src="/logo-white.png"
-                  fit="contain"
-                  mode="duotone"
-                  shape="dot"
-                  cellSize={6}
-                  angle={45}
-                  inkColor="#FFBD4F"
-                  accentColor="#7543E3"
-                  paperColor="#210340"
-                  revealRadius={140}
-                  wander={true}
-                  clickBurst={true}
-                  intro={true}
+              <div className={`rounded-2xl border overflow-hidden ${currentVault.theme.imageFrame}`}>
+                <img
+                  src="/shot-1x.png"
+                  alt="Reco Labs hardware workbench and firmware schematic illustration"
+                  className="w-full h-72 object-cover"
                 />
               </div>
             </div>
@@ -510,10 +675,10 @@ export function HomePage() {
             <div className="lg:col-span-7 flex flex-col gap-6">
               <div className="flex flex-col gap-2">
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5C22CA]">
+                  <span className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${currentVault.theme.eyebrow}`}>
                     {currentVault.eyebrow}
                   </span>
-                  <span className="rounded-full bg-white border border-[#CBC3D7] px-3 py-1 font-mono text-xs text-[#15141A]">
+                  <span className={`rounded-full border px-3 py-1 font-mono text-xs ${currentVault.theme.badge}`}>
                     {currentVault.lang}
                   </span>
                 </div>
@@ -521,11 +686,11 @@ export function HomePage() {
                   href={currentVault.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-serif text-3xl sm:text-4xl text-[#15141A] hover:text-[#5C22CA] transition-colors font-normal"
+                  className={`font-serif text-3xl sm:text-4xl transition-colors font-normal ${currentVault.theme.title}`}
                 >
                   {currentVault.title}
                 </a>
-                <p className="font-mono text-xs sm:text-sm text-[#494454] leading-relaxed">
+                <p className={`font-mono text-xs sm:text-sm leading-relaxed ${currentVault.theme.desc}`}>
                   {currentVault.desc}
                 </p>
               </div>
@@ -537,10 +702,10 @@ export function HomePage() {
                     href={currentVault.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-2xl bg-white border border-[#CBC3D7] p-4 flex flex-col gap-1 hover:border-[#7543E3] transition-colors"
+                    className={`rounded-2xl border p-4 flex flex-col gap-1 transition-colors ${currentVault.theme.fileCard}`}
                   >
-                    <span className="font-mono text-xs text-[#15141A] truncate">{f.name}</span>
-                    <span className="font-mono text-[11px] text-[#494454] tabular-nums">{f.meta}</span>
+                    <span className={`font-mono text-xs truncate ${currentVault.theme.fileTitle}`}>{f.name}</span>
+                    <span className={`font-mono text-[11px] tabular-nums ${currentVault.theme.fileMeta}`}>{f.meta}</span>
                   </a>
                 ))}
               </div>
