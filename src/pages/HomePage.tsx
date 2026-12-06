@@ -7,14 +7,13 @@ import {
   Lock,
   Cpu,
   Cloud,
-  Check,
-  Terminal,
   Rocket,
   Layers,
   Globe,
 } from "lucide-react"
 import { usePageMeta } from "@/hooks/usePageMeta"
 import { TimelineAnimation } from "@/components/ui/timeline-animation"
+import { VerifiedBadge } from "@/components/VerifiedBadge"
 import "@/components/ui/LabActionButtons.css"
 
 type VaultKey = "recoweb" | "cybersecurity" | "hardware" | "designers" | "gamedev"
@@ -175,17 +174,8 @@ export function HomePage() {
 
   const timelineRef = React.useRef<HTMLDivElement>(null)
   const [activeVault, setActiveVault] = React.useState<VaultKey>("recoweb")
-  const [copiedClone, setCopiedClone] = React.useState(false)
 
   const currentVault = VAULTS[activeVault]
-
-  const handleCopyClone = () => {
-    navigator.clipboard
-      .writeText("git clone https://github.com/recoorg/recolabs.git")
-      .catch(() => {})
-    setCopiedClone(true)
-    setTimeout(() => setCopiedClone(false), 2000)
-  }
 
   return (
     <div className="w-full bg-white text-[#15141A] selection:bg-[#FFBD4F] selection:text-[#15141A]">
@@ -320,21 +310,23 @@ export function HomePage() {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleCopyClone}
-                    className="rounded-xl bg-[#F2EBF9] border border-[#CBC3D7] p-3.5 flex items-center justify-between gap-2 text-left hover:border-[#7543E3] transition-colors"
+                  <Link
+                    to="/pricing"
+                    className="group relative overflow-hidden rounded-xl bg-[#F2EBF9] border border-[#CBC3D7] p-3.5 flex items-center justify-between gap-2 text-left hover:border-[#7543E3] hover:bg-[#EBE0FF] transition-all duration-200"
                   >
-                    <span className="flex items-center gap-2 font-mono text-xs text-[#15141A] truncate">
-                      <Terminal className="w-3.5 h-3.5 text-[#5C22CA] shrink-0" aria-hidden="true" />
-                      <code>
-                        {copiedClone ? "Copied clone command!" : "git clone recolabs.git"}
-                      </code>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/60 to-transparent"
+                    />
+                    <span className="relative z-10 flex items-center gap-2 font-mono text-xs font-bold text-[#15141A] truncate">
+                      <VerifiedBadge size="sm" />
+                      <span>Get Verified Now</span>
                     </span>
-                    <span className="font-mono text-[11px] font-bold uppercase text-[#5C22CA] shrink-0 flex items-center gap-1">
-                      {copiedClone ? <Check className="w-3.5 h-3.5" /> : "0% Fee"}
+                    <span className="relative z-10 font-mono text-[11px] font-bold uppercase text-[#5C22CA] shrink-0 flex items-center gap-1">
+                      <span>Pass</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                     </span>
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
