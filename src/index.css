@@ -1,9 +1,26 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Geist Pixel";
+  src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono Local";
+  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Geist Mono", "Geist Mono Local", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-pixel: "Geist Pixel", "Geist Mono", monospace;
 }
 
 @layer base {
@@ -11,8 +28,9 @@
     --background: #ffffff;
     --foreground: #09090b;
     --font-serif: "Instrument Serif", Georgia, serif;
-    --font-mono: "Geist Mono", monospace;
+    --font-mono: "Geist Mono", "Geist Mono Local", monospace;
     --font-sans: "Geist", sans-serif;
+    --font-pixel: "Geist Pixel", "Geist Mono", monospace;
   }
 
   .dark {
@@ -40,11 +58,15 @@
 }
 
 .font-mono {
-  font-family: 'Geist Mono', monospace;
+  font-family: 'Geist Mono', 'Geist Mono Local', monospace;
 }
 
 .font-sans {
   font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.font-pixel {
+  font-family: 'Geist Pixel', 'Geist Mono', monospace;
 }
 
 /* Subtle hairline separators */
@@ -66,8 +88,8 @@
 
 /* Custom smooth selection */
 ::selection {
-  background-color: #fa5d00;
-  color: #ffffff;
+  background-color: #FFBD4F;
+  color: #15141A;
 }
 
 /* Custom Reco Labs Scrollbar */

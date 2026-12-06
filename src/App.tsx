@@ -96,7 +96,7 @@ function AppContent() {
 
   return (
     <div
-      className={`relative w-full font-sans selection:bg-[#FA5D00] selection:text-white bg-white dark:bg-[#09090b] ${
+      className={`relative w-full font-sans selection:bg-[#FFBD4F] selection:text-[#15141A] bg-white ${
         isProjects ? "h-screen overflow-hidden flex flex-col" : "min-h-screen flex flex-col justify-between"
       }`}
     >

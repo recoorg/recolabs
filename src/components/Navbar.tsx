@@ -10,6 +10,7 @@ import { VerifiedBadge } from "@/components/VerifiedBadge"
 export function Navbar() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = React.useState(false)
+  const [bannerVisible, setBannerVisible] = React.useState(true)
   const [currentUser, setCurrentUser] = React.useState<UserProfile | null>(() => networkApi.getCurrentUser())
 
   // Close mobile menu whenever route changes
@@ -65,7 +66,40 @@ export function Navbar() {
   ]
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-6 py-3.5 sm:py-5 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full pointer-events-none">
+      {bannerVisible && (
+        <div className="pointer-events-auto bg-[#592ACB] text-white px-4 py-2 border-b border-[#7543E3]/60">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div className="w-7 hidden sm:block" aria-hidden="true" />
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
+              <span
+                role="status"
+                className="inline-flex items-center justify-center rounded-full bg-[#FFBD4F] text-[#15141A] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider"
+              >
+                NEW
+              </span>
+              <Link
+                to="/hackathons"
+                className="font-mono text-xs sm:text-sm font-semibold text-white hover:text-[#FFBD4F] transition-colors"
+              >
+                900+ Hackathons Synced via Hack Club API
+              </Link>
+              <span className="font-mono text-xs text-[#EBE0FF] hidden md:inline">
+                Real-time squad building with zero paywalls
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setBannerVisible(false)}
+              aria-label="Close announcement"
+              className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#3A0F6E] text-white transition-colors hover:bg-[#7543E3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFBD4F] shrink-0"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+      <div className="w-full px-4 sm:px-6 py-3.5 sm:py-5">
       <div className="relative mx-auto max-w-7xl flex items-center justify-between">
         
         {/* Left: Raw Logo Mark */}
@@ -433,6 +467,7 @@ export function Navbar() {
           </div>
         </div>
       )}
+      </div>
     </header>
   )
 }

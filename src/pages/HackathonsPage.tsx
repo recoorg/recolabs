@@ -199,21 +199,19 @@ export function HackathonsPage() {
   const paginatedEvents = filteredEvents.slice(0, visibleCount)
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#09090b] text-zinc-950 dark:text-zinc-50 pt-28 sm:pt-36 pb-24 px-4 sm:px-8">
-      <div className="max-w-6xl mx-auto">
-        
-        {/* Editorial Header */}
-        <div className="text-center max-w-3xl mx-auto pb-10 border-b editorial-hairline">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-black dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-[11px] font-bold uppercase tracking-wider text-[#FA5D00] shadow-sm mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#FA5D00] animate-pulse" />
-            <span>GLOBAL SPRINT CALENDAR · RECO LABS & HACK CLUB</span>
+    <div className="min-h-screen bg-white text-[#15141A] pb-24">
+      <div className="bg-gradient-to-b from-[#210340] via-[#3A0F6E] to-[#592ACB] rounded-b-[48px] border-b border-[#7543E3] pt-32 sm:pt-36 pb-14 px-4 sm:px-8 text-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#7543E3] bg-[#210340] font-mono text-[11px] font-bold uppercase tracking-wider text-[#FFBD4F] shadow-sm mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#FFBD4F] animate-pulse" />
+            <span>GLOBAL SPRINT CALENDAR · RECO LABS &amp; HACK CLUB</span>
           </div>
 
-          <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-zinc-950 dark:text-zinc-50 font-normal tracking-tight leading-none">
-            Hackathons Worldwide<span className="text-[#FA5D00]">.</span>
+          <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-white font-normal tracking-tight leading-none">
+            Hackathons Worldwide.
           </h1>
 
-          <p className="font-sans text-base sm:text-lg text-zinc-600 dark:text-zinc-400 font-normal leading-relaxed mt-4">
+          <p className="font-mono text-sm sm:text-base text-[#C7A8FF] font-normal leading-relaxed mt-4 max-w-2xl mx-auto">
             A combined directory of community hackathons hosted by Reco Labs builders and student hackathons across the Hack Club aggregate.
           </p>
 
@@ -221,21 +219,21 @@ export function HackathonsPage() {
           <div className="mt-8 flex flex-wrap justify-center items-center gap-3">
             <Link
               to="/dashboard?tab=post-hackathon"
-              className="px-8 py-3.5 rounded-full bg-[#FA5D00] hover:bg-[#e05300] text-black font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 inline-flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full bg-[#FFBD4F] hover:bg-[#f0ad3e] text-[#15141A] font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-sm active:scale-95 inline-flex items-center gap-2"
             >
               <Trophy className="w-4 h-4" />
               <span>Host a Hackathon</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
 
-            <div className="inline-flex items-center p-1 rounded-full border-2 border-black dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 font-mono text-xs font-bold">
+            <div className="inline-flex items-center p-1 rounded-full border border-[#7543E3] bg-[#210340] font-mono text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setEndpointMode("upcoming")}
                 className={`px-5 py-2 rounded-full uppercase tracking-wider transition-all cursor-pointer ${
                   endpointMode === "upcoming"
-                    ? "bg-[#FA5D00] text-black shadow-sm"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                    ? "bg-[#7543E3] text-white shadow-sm"
+                    : "text-[#C7A8FF] hover:text-white"
                 }`}
               >
                 Upcoming ({builderEvents.length + hackClubUpcoming.length})
@@ -245,8 +243,8 @@ export function HackathonsPage() {
                 onClick={() => setEndpointMode("all")}
                 className={`px-5 py-2 rounded-full uppercase tracking-wider transition-all cursor-pointer ${
                   endpointMode === "all"
-                    ? "bg-[#FA5D00] text-black shadow-sm"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                    ? "bg-[#7543E3] text-white shadow-sm"
+                    : "text-[#C7A8FF] hover:text-white"
                 }`}
               >
                 All Archive
@@ -254,6 +252,9 @@ export function HackathonsPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
 
         {/* Directory Search & Filters */}
         <div className="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b editorial-hairline font-mono">
@@ -266,7 +267,7 @@ export function HackathonsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search hackathons, cities, countries..."
-              className="w-full h-11 pl-10 pr-4 rounded-full border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#FA5D00] transition-colors"
+              className="w-full h-11 pl-10 pr-4 rounded-full border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-xs text-zinc-900 text-[#15141A] placeholder:text-zinc-400 focus:outline-none focus:border-[#7543E3] transition-colors"
             />
           </div>
 
@@ -277,14 +278,14 @@ export function HackathonsPage() {
               onClick={() => setShowFilterMenu(!showFilterMenu)}
               className={`h-11 px-5 rounded-full border text-xs font-mono font-bold flex items-center gap-2 transition-all cursor-pointer shadow-xs ${
                 sourceFilter !== "ALL" || attendanceFilter !== "ALL"
-                  ? "border-[#FA5D00] bg-[#FA5D00]/10 text-[#FA5D00]"
-                  : "border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600"
+                  ? "border-[#7543E3] bg-[#7543E3]/10 text-[#7543E3]"
+                  : "border-zinc-200 border-[#CBC3D7] bg-zinc-50 bg-[#F8F1FF] text-zinc-700 text-[#494454] hover:border-zinc-400 dark:hover:border-zinc-600"
               }`}
             >
-              <Filter className="w-4 h-4 text-[#FA5D00]" />
+              <Filter className="w-4 h-4 text-[#7543E3]" />
               <span>Filter</span>
               {(sourceFilter !== "ALL" || attendanceFilter !== "ALL") && (
-                <span className="w-2 h-2 rounded-full bg-[#FA5D00]" />
+                <span className="w-2 h-2 rounded-full bg-[#7543E3]" />
               )}
               <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 transition-transform ${showFilterMenu ? "rotate-180" : ""}`} />
             </button>
@@ -292,9 +293,9 @@ export function HackathonsPage() {
             {showFilterMenu && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setShowFilterMenu(false)} />
-                <div className="absolute right-0 top-full mt-2 w-72 p-3.5 rounded-2xl bg-white dark:bg-[#0c0c0e] border-2 border-black dark:border-zinc-700 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute right-0 top-full mt-2 w-72 p-3.5 rounded-2xl bg-white dark:bg-[#0c0c0e] border-2 border-black border-[#CBC3D7] shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-100">
                 <div className="flex items-center justify-between pb-2 mb-2.5 border-b editorial-hairline">
-                  <span className="font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100">Filter Hackathons</span>
+                  <span className="font-mono text-xs font-bold text-zinc-900 text-[#15141A]">Filter Hackathons</span>
                   {(sourceFilter !== "ALL" || attendanceFilter !== "ALL") && (
                     <button
                       type="button"
@@ -302,7 +303,7 @@ export function HackathonsPage() {
                         setSourceFilter("ALL")
                         setAttendanceFilter("ALL")
                       }}
-                      className="text-[11px] font-mono text-[#FA5D00] hover:underline cursor-pointer"
+                      className="text-[11px] font-mono text-[#7543E3] hover:underline cursor-pointer"
                     >
                       Reset
                     </button>
@@ -325,8 +326,8 @@ export function HackathonsPage() {
                       }}
                       className={`w-full text-left px-3 py-1.5 rounded-lg flex items-center justify-between transition-colors cursor-pointer ${
                         attendanceFilter === opt.id
-                          ? "bg-[#FA5D00] text-black font-bold"
-                          : "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                          ? "bg-[#7543E3] text-black font-bold"
+                          : "hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 text-[#494454]"
                       }`}
                     >
                       <span>{opt.label}</span>
@@ -350,7 +351,7 @@ export function HackathonsPage() {
         <div className="mt-8 font-mono">
           {loading ? (
             <div className="py-24 text-center flex flex-col items-center justify-center">
-              <RefreshCw className="w-6 h-6 text-[#FA5D00] animate-spin mb-3" />
+              <RefreshCw className="w-6 h-6 text-[#7543E3] animate-spin mb-3" />
               <p className="text-xs text-zinc-500">
                 Aggregating Hack Club network and Reco Labs community hackathons...
               </p>
@@ -360,8 +361,8 @@ export function HackathonsPage() {
               {error}
             </div>
           ) : paginatedEvents.length === 0 ? (
-            <div className="py-20 text-center rounded-3xl border editorial-hairline bg-zinc-50/50 dark:bg-zinc-900/30">
-              <p className="font-serif text-2xl text-zinc-800 dark:text-zinc-200">No hackathons match this filter.</p>
+            <div className="py-20 text-center rounded-3xl border editorial-hairline bg-zinc-50/50 bg-[#F8F1FF]/30">
+              <p className="font-serif text-2xl text-zinc-800 text-[#15141A]">No hackathons match this filter.</p>
               <p className="text-xs text-zinc-500 mt-2">
                 Try selecting &ldquo;All Sources&rdquo; or clearing your search keywords.
               </p>
@@ -371,11 +372,11 @@ export function HackathonsPage() {
               {paginatedEvents.map((event) => (
                 <div
                   key={event.id}
-                  className="group flex flex-col justify-between rounded-3xl border editorial-hairline bg-white dark:bg-zinc-900/40 hover:border-[#FA5D00] transition-all overflow-hidden shadow-xs hover:shadow-md"
+                  className="group flex flex-col justify-between rounded-3xl border editorial-hairline bg-white bg-[#F8F1FF]/40 hover:border-[#7543E3] transition-all overflow-hidden shadow-xs hover:shadow-md"
                 >
                   {/* Banner Image */}
                   {event.banner ? (
-                    <div className="relative w-full h-40 bg-zinc-100 dark:bg-zinc-800 overflow-hidden border-b editorial-hairline">
+                    <div className="relative w-full h-40 bg-zinc-100 bg-[#F2EBF9] overflow-hidden border-b editorial-hairline">
                       <img
                         src={event.banner}
                         alt={event.name}
@@ -397,16 +398,16 @@ export function HackathonsPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="w-full h-24 bg-gradient-to-r from-[#FA5D00]/15 via-zinc-100 to-amber-500/10 dark:from-zinc-900 dark:to-zinc-800 p-4 flex items-center justify-between border-b editorial-hairline">
+                    <div className="w-full h-24 bg-gradient-to-r from-[#7543E3]/15 via-zinc-100 to-amber-500/10 dark:from-zinc-900 dark:to-zinc-800 p-4 flex items-center justify-between border-b editorial-hairline">
                       <span className="text-[11px] text-zinc-500 uppercase tracking-wider font-bold">
                         {event.source === "builder" ? "RECO LABS COMMUNITY" : "YOUTH HACKATHON"}
                       </span>
                       {event.source === "builder" ? (
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#FA5D00] text-black text-[10px] font-bold uppercase">
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#7543E3] text-black text-[10px] font-bold uppercase">
                           BUILDER
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 text-[10px] font-bold uppercase">
+                        <span className="px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-700 text-zinc-700 text-[#494454] text-[10px] font-bold uppercase">
                           HACK CLUB
                         </span>
                       )}
@@ -422,20 +423,20 @@ export function HackathonsPage() {
                           <img
                             src={event.logo}
                             alt=""
-                            className="w-10 h-10 rounded-xl object-contain bg-zinc-50 dark:bg-zinc-800 p-1 flex-none border editorial-hairline"
+                            className="w-10 h-10 rounded-xl object-contain bg-zinc-50 bg-[#F2EBF9] p-1 flex-none border editorial-hairline"
                             loading="lazy"
                             onError={(e) => {
                               (e.target as HTMLElement).style.display = "none"
                             }}
                           />
                         ) : (
-                          <div className="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-950/60 border border-orange-300 dark:border-orange-800 flex items-center justify-center text-[#FA5D00] font-bold text-sm flex-none">
+                          <div className="w-10 h-10 rounded-xl bg-orange-100 dark:bg-orange-950/60 border border-orange-300 dark:border-orange-800 flex items-center justify-center text-[#7543E3] font-bold text-sm flex-none">
                             {event.name?.charAt(0) || "H"}
                           </div>
                         )}
                         
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-serif text-2xl text-zinc-950 dark:text-white group-hover:text-[#FA5D00] transition-colors line-clamp-1 leading-snug">
+                          <h3 className="font-serif text-2xl text-zinc-950 dark:text-white group-hover:text-[#7543E3] transition-colors line-clamp-1 leading-snug">
                             {event.name}
                           </h3>
                           {event.author_name && (
@@ -447,16 +448,16 @@ export function HackathonsPage() {
                       </div>
 
                       {event.tagline && (
-                        <p className="font-sans text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 mt-2 leading-relaxed">
+                        <p className="font-sans text-xs text-zinc-600 text-[#494454] line-clamp-2 mt-2 leading-relaxed">
                           {event.tagline}
                         </p>
                       )}
 
                       {/* Meta: Dates & Location */}
-                      <div className="space-y-2 text-xs text-zinc-600 dark:text-zinc-400 mt-4 pt-3 border-t editorial-hairline font-mono">
+                      <div className="space-y-2 text-xs text-zinc-600 text-[#494454] mt-4 pt-3 border-t editorial-hairline font-mono">
                         <div className="flex items-center gap-2">
-                          <Calendar className="w-3.5 h-3.5 text-[#FA5D00] flex-none" />
-                          <span className="font-bold text-zinc-800 dark:text-zinc-200">
+                          <Calendar className="w-3.5 h-3.5 text-[#7543E3] flex-none" />
+                          <span className="font-bold text-zinc-800 text-[#15141A]">
                             {formatEventDate(event.start, event.end)}
                           </span>
                         </div>
@@ -490,7 +491,7 @@ export function HackathonsPage() {
                           href={event.website}
                           target="_blank"
                           rel="noreferrer"
-                          className="px-4 py-2 rounded-full bg-[#FA5D00] hover:bg-[#e05300] text-black text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="px-4 py-2 rounded-full bg-[#7543E3] hover:bg-[#5C22CA] text-black text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <span>Register</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />

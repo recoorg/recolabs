@@ -140,7 +140,7 @@ export function NetworkPage() {
         particleCount: 50,
         spread: 60,
         origin: { y: 0.5 },
-        colors: ["#FA5D00", "#FA5D00", "#ffffff"],
+        colors: ["#7543E3", "#7543E3", "#ffffff"],
       })
     } catch (err: any) {
       setAiSearchError(err.message || "Failed to generate AI suggestion.")
@@ -588,8 +588,8 @@ export function NetworkPage() {
     <div className="relative w-full pt-28 sm:pt-32 pb-24 px-4 sm:px-8 bg-transparent overflow-hidden">
       {/* Seamless ambient blurred glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 -right-40 w-[600px] h-[600px] bg-[#FA5D00]/[0.025] dark:bg-[#FA5D00]/[0.035] rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-1/3 -left-40 w-[600px] h-[600px] bg-orange-500/10 dark:bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/4 -right-40 w-[600px] h-[600px] bg-[#7543E3]/[0.025] dark:bg-[#7543E3]/[0.035] rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-1/3 -left-40 w-[600px] h-[600px] bg-[#7543E3]/10 dark:bg-[#7543E3]/10 rounded-full blur-3xl pointer-events-none" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -597,27 +597,27 @@ export function NetworkPage() {
         {/* ======================================================== */}
         {/* 1. MINIMAL ANIMATED HERO SECTION (Responsive & Clean)    */}
         {/* ======================================================== */}
-        <div className="relative pt-2 pb-8 sm:pb-10 border-b border-zinc-200/80 dark:border-zinc-800/80">
+        <div className="relative pt-2 pb-8 sm:pb-10 border-b border-zinc-200/80 border-[#CBC3D7]/80">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
             <div className="max-w-2xl space-y-3">
               {/* Minimal Editorial Title */}
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-zinc-950 dark:text-zinc-50 font-normal tracking-tight leading-[1.08]">
-                Ship with pride<span className="text-[#FA5D00]">.</span>
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-zinc-950 text-[#15141A] font-normal tracking-tight leading-[1.08]">
+                Ship with pride<span className="text-[#7543E3]">.</span>
                 <br />
-                <span className="italic font-light text-zinc-500 dark:text-zinc-400">
+                <span className="italic font-light text-zinc-500 text-[#494454]">
                   Backed by peer proof.
                 </span>
               </h1>
 
               {/* Subtitle */}
-              <p className="font-sans text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+              <p className="font-sans text-xs sm:text-sm text-zinc-600 text-[#494454] leading-relaxed max-w-xl">
                 Curated open-source software, indie products, and hardware from verified builders. Discover tools, evaluate on Idea, Execution & Design, and connect directly.
               </p>
 
               {/* Guest Claim Strip (Only if not logged in) */}
               {!currentUser && (
                 <div className="pt-2 flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-xs focus-within:border-[#FA5D00] transition-colors">
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-200 border-[#CBC3D7] bg-white bg-[#F8F1FF]/90 shadow-xs focus-within:border-[#7543E3] transition-colors">
                     <span className="text-zinc-400 text-[11px] select-none">recolabs.in/builder/</span>
                     <input
                       type="text"
@@ -627,12 +627,12 @@ export function NetworkPage() {
                         if (e.key === "Enter") handleClaimUsername()
                       }}
                       placeholder="yourname"
-                      className="w-24 sm:w-28 bg-transparent font-bold text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none text-xs"
+                      className="w-24 sm:w-28 bg-transparent font-bold text-zinc-900 text-[#15141A] placeholder:text-zinc-400 focus:outline-none text-xs"
                     />
                     <button
                       type="button"
                       onClick={() => handleClaimUsername()}
-                      className="w-5 h-5 rounded-full bg-[#FA5D00] text-white flex items-center justify-center hover:bg-[#ff7524] active:scale-95 transition-all cursor-pointer"
+                      className="w-5 h-5 rounded-full bg-[#7543E3] text-white flex items-center justify-center hover:bg-[#ff7524] active:scale-95 transition-all cursor-pointer"
                       title="Claim builder profile"
                     >
                       <ArrowRight className="w-3 h-3" />
@@ -644,7 +644,7 @@ export function NetworkPage() {
                       setAuthMode("login")
                       setShowAuthModal(true)
                     }}
-                    className="px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 hover:border-[#FA5D00] bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 font-bold transition-all cursor-pointer text-xs"
+                    className="px-3.5 py-1.5 rounded-full border border-zinc-200 border-[#CBC3D7] hover:border-[#7543E3] bg-zinc-50 bg-[#F8F1FF] text-zinc-700 text-[#494454] font-bold transition-all cursor-pointer text-xs"
                   >
                     Sign In
                   </button>
@@ -654,14 +654,14 @@ export function NetworkPage() {
 
             {/* Directory Switcher Tabs: Projects & Builders (NO NUMBERS!) */}
             <div className="flex-none self-start lg:self-end">
-              <div className="inline-flex items-center p-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/80 backdrop-blur-md shadow-xs font-mono text-xs">
+              <div className="inline-flex items-center p-1 rounded-full border border-zinc-200 border-[#CBC3D7] bg-zinc-100/80 bg-[#F8F1FF]/80 backdrop-blur-md shadow-xs font-mono text-xs">
                 <button
                   type="button"
                   onClick={() => setActiveDirectoryTab("startups")}
                   className={`px-4 py-2 rounded-full font-bold transition-all cursor-pointer flex items-center gap-2 ${
                     activeDirectoryTab === "startups"
-                      ? "bg-[#FA5D00] text-white shadow-sm font-black"
-                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                      ? "bg-[#7543E3] text-white shadow-sm font-black"
+                      : "text-zinc-600 text-[#494454] hover:text-zinc-950 dark:hover:text-zinc-100"
                   }`}
                 >
                   <Rocket className="w-3.5 h-3.5" />
@@ -673,8 +673,8 @@ export function NetworkPage() {
                   onClick={() => setActiveDirectoryTab("builders")}
                   className={`px-4 py-2 rounded-full font-bold transition-all cursor-pointer flex items-center gap-2 ${
                     activeDirectoryTab === "builders"
-                      ? "bg-[#FA5D00] text-white shadow-sm font-black"
-                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                      ? "bg-[#7543E3] text-white shadow-sm font-black"
+                      : "text-zinc-600 text-[#494454] hover:text-zinc-950 dark:hover:text-zinc-100"
                   }`}
                 >
                   <User className="w-3.5 h-3.5" />
@@ -696,10 +696,10 @@ export function NetworkPage() {
           <div className="mt-8 space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-serif text-2xl font-bold text-zinc-950 dark:text-zinc-50">
+                <h3 className="font-serif text-2xl font-bold text-zinc-950 text-[#15141A]">
                   Guild Builders &amp; Contributors
                 </h3>
-                <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                <p className="font-mono text-xs text-zinc-500 text-[#494454] mt-1">
                   Verified profiles, project contributions, startup launches, and guild standing.
                 </p>
               </div>
@@ -709,12 +709,12 @@ export function NetworkPage() {
               {builders.map((builder, idx) => (
                 <div
                   key={builder.id}
-                  className="p-6 rounded-3xl border-2 border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/60 shadow-sm hover:border-[#FA5D00] dark:hover:border-[#FA5D00] transition-all flex flex-col justify-between space-y-4 group"
+                  className="p-6 rounded-3xl border-2 border-zinc-200 border-[#CBC3D7] bg-white/80 bg-[#F8F1FF]/60 shadow-sm hover:border-[#7543E3] dark:hover:border-[#7543E3] transition-all flex flex-col justify-between space-y-4 group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="relative w-12 h-12 rounded-full overflow-hidden bg-[#FA5D00]/15 flex items-center justify-center font-serif font-bold text-sm text-[#FA5D00] border-2 border-black/10 dark:border-white/10 flex-none">
+                        <div className="relative w-12 h-12 rounded-full overflow-hidden bg-[#7543E3]/15 flex items-center justify-center font-serif font-bold text-sm text-[#7543E3] border-2 border-black/10 dark:border-white/10 flex-none">
                           {builder.avatar_url ? (
                             <img
                               src={builder.avatar_url}
@@ -731,7 +731,7 @@ export function NetworkPage() {
                         <div className="min-w-0">
                           <Link
                             to={`/builder/${builder.username}`}
-                            className="font-serif text-base font-bold text-zinc-950 dark:text-zinc-50 hover:text-[#FA5D00] transition-colors flex items-center gap-1.5 truncate"
+                            className="font-serif text-base font-bold text-zinc-950 text-[#15141A] hover:text-[#7543E3] transition-colors flex items-center gap-1.5 truncate"
                           >
                             <span className="truncate">{builder.name}</span>
                             {builder.is_verified && <VerifiedBadge size="xs" />}
@@ -742,12 +742,12 @@ export function NetworkPage() {
                         </div>
                       </div>
 
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 flex-none">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-zinc-100 bg-[#F2EBF9] text-zinc-700 text-[#494454] flex-none">
                         #{idx + 1} Rank
                       </span>
                     </div>
 
-                    <p className="font-sans text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2 min-h-[32px] leading-relaxed">
+                    <p className="font-sans text-xs text-zinc-600 text-[#494454] line-clamp-2 min-h-[32px] leading-relaxed">
                       {builder.bio || "Active builder in the Reco Labs open-source developer collective."}
                     </p>
                   </div>
@@ -755,8 +755,8 @@ export function NetworkPage() {
                   {/* Contribution Breakdown Numbers */}
                   <div className="pt-3 border-t editorial-hairline space-y-3">
                     <div className="grid grid-cols-3 gap-2 text-center font-mono">
-                      <div className="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-800">
-                        <div className="text-xs font-bold text-zinc-950 dark:text-zinc-50">
+                      <div className="p-2 rounded-xl bg-zinc-50 bg-[#F2EBF9]/50 border border-zinc-100 border-[#CBC3D7]">
+                        <div className="text-xs font-bold text-zinc-950 text-[#15141A]">
                           {builder.startups_count}
                         </div>
                         <div className="text-[9px] text-zinc-400 uppercase tracking-tight">
@@ -764,8 +764,8 @@ export function NetworkPage() {
                         </div>
                       </div>
 
-                      <div className="p-2 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-100 dark:border-zinc-800">
-                        <div className="text-xs font-bold text-zinc-950 dark:text-zinc-50">
+                      <div className="p-2 rounded-xl bg-zinc-50 bg-[#F2EBF9]/50 border border-zinc-100 border-[#CBC3D7]">
+                        <div className="text-xs font-bold text-zinc-950 text-[#15141A]">
                           {builder.upvotes_count}
                         </div>
                         <div className="text-[9px] text-zinc-400 uppercase tracking-tight">
@@ -773,7 +773,7 @@ export function NetworkPage() {
                         </div>
                       </div>
 
-                      <div className="p-2 rounded-xl bg-[#FA5D00]/10 border border-[#FA5D00]/20 text-[#FA5D00]">
+                      <div className="p-2 rounded-xl bg-[#7543E3]/10 border border-[#7543E3]/20 text-[#7543E3]">
                         <div className="text-xs font-extrabold">
                           {builder.contributions}
                         </div>
@@ -785,7 +785,7 @@ export function NetworkPage() {
 
                     <Link
                       to={`/builder/${builder.username}`}
-                      className="w-full py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:border-black dark:hover:border-white font-mono text-xs font-bold text-center block transition-colors text-zinc-900 dark:text-zinc-100"
+                      className="w-full py-2 rounded-xl border border-zinc-200 border-[#CBC3D7] hover:border-black dark:hover:border-white font-mono text-xs font-bold text-center block transition-colors text-zinc-900 text-[#15141A]"
                     >
                       View Profile &amp; Projects →
                     </Link>
@@ -815,7 +815,7 @@ export function NetworkPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search projects, or describe a problem to ask AI..."
-                className="w-full pl-10 pr-24 py-2.5 rounded-full border editorial-hairline bg-white/70 dark:bg-zinc-900/60 font-mono text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#FA5D00] transition-colors"
+                className="w-full pl-10 pr-24 py-2.5 rounded-full border editorial-hairline bg-white/70 bg-[#F8F1FF]/60 font-mono text-xs text-zinc-900 text-[#15141A] placeholder:text-zinc-400 focus:outline-none focus:border-[#7543E3] transition-colors"
               />
               <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center">
                 <button
@@ -824,10 +824,10 @@ export function NetworkPage() {
                   title="Describe a problem and let Gemini AI match the best startup"
                   className={`flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-mono font-bold transition-all ${
                     aiSearching
-                      ? "bg-zinc-200 dark:bg-zinc-800 text-zinc-500 animate-pulse"
+                      ? "bg-zinc-200 bg-[#F2EBF9] text-zinc-500 animate-pulse"
                       : searchQuery.trim()
-                      ? "bg-[#FA5D00] text-white font-black shadow-xs hover:bg-[#ff7524] active:scale-95 cursor-pointer"
-                      : "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 opacity-60 cursor-not-allowed"
+                      ? "bg-[#7543E3] text-white font-black shadow-xs hover:bg-[#ff7524] active:scale-95 cursor-pointer"
+                      : "bg-zinc-100 bg-[#F2EBF9] text-zinc-400 opacity-60 cursor-not-allowed"
                   }`}
                 >
                   <Sparkles className="w-3 h-3 fill-current" />
@@ -845,8 +845,8 @@ export function NetworkPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-[#FA5D00] text-white font-bold shadow-xs border border-[#FA5D00]"
-                    : "border editorial-hairline bg-white/50 dark:bg-zinc-900/40 text-zinc-600 dark:text-zinc-400 hover:border-[#FA5D00]"
+                    ? "bg-[#7543E3] text-white font-bold shadow-xs border border-[#7543E3]"
+                    : "border editorial-hairline bg-white/50 bg-[#F8F1FF]/40 text-zinc-600 text-[#494454] hover:border-[#7543E3]"
                 }`}
               >
                 {cat}
@@ -857,22 +857,22 @@ export function NetworkPage() {
 
         {/* Gemini AI Recommendation Banner */}
         {aiStartupSuggestion && (
-          <div className="mt-6 p-4 rounded-2xl border-2 border-[#FA5D00] bg-gradient-to-br from-[#FA5D00]/[0.08] via-zinc-900/40 to-transparent dark:from-[#FA5D00]/[0.12] dark:via-zinc-900/60 relative overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 shadow-lg shadow-[#FA5D00]/10">
+          <div className="mt-6 p-4 rounded-2xl border-2 border-[#7543E3] bg-gradient-to-br from-[#7543E3]/[0.08] via-zinc-900/40 to-transparent dark:from-[#7543E3]/[0.12] dark:via-zinc-900/60 relative overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 shadow-lg shadow-[#7543E3]/10">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-[#FA5D00] text-white flex items-center justify-center font-bold flex-none shadow-sm mt-0.5 sm:mt-0">
+                <div className="w-9 h-9 rounded-xl bg-[#7543E3] text-white flex items-center justify-center font-bold flex-none shadow-sm mt-0.5 sm:mt-0">
                   <Sparkles className="w-5 h-5 fill-black" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FA5D00] text-white border border-[#FA5D00]">
+                    <span className="font-mono text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#7543E3] text-white border border-[#7543E3]">
                       Gemini 2.5 Matchmaker
                     </span>
-                    <h3 className="font-serif text-lg font-bold text-zinc-950 dark:text-zinc-50 truncate">
+                    <h3 className="font-serif text-lg font-bold text-zinc-950 text-[#15141A] truncate">
                       {aiStartupSuggestion.suggested_startup_name}
                     </h3>
                   </div>
-                  <p className="font-sans text-xs text-zinc-700 dark:text-zinc-300 mt-1 leading-relaxed">
+                  <p className="font-sans text-xs text-zinc-700 text-[#494454] mt-1 leading-relaxed">
                     {aiStartupSuggestion.reason}
                   </p>
                   {aiStartupSuggestion.search_keywords && aiStartupSuggestion.search_keywords.length > 0 && (
@@ -883,7 +883,7 @@ export function NetworkPage() {
                           key={i}
                           type="button"
                           onClick={() => setSearchQuery(kw)}
-                          className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-black hover:bg-[#FA5D00] transition-colors cursor-pointer"
+                          className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-zinc-200 bg-[#F2EBF9] text-zinc-700 text-[#494454] hover:text-black hover:bg-[#7543E3] transition-colors cursor-pointer"
                         >
                           #{kw}
                         </button>
@@ -896,7 +896,7 @@ export function NetworkPage() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery(aiStartupSuggestion.suggested_startup_name)}
-                  className="px-3.5 py-1.5 rounded-full bg-[#FA5D00] text-white font-mono text-[11px] font-black uppercase tracking-wider hover:bg-[#ff7524] transition-colors cursor-pointer shadow-sm shadow-[#FA5D00]/30"
+                  className="px-3.5 py-1.5 rounded-full bg-[#7543E3] text-white font-mono text-[11px] font-black uppercase tracking-wider hover:bg-[#ff7524] transition-colors cursor-pointer shadow-sm shadow-[#7543E3]/30"
                 >
                   Isolate Project
                 </button>
@@ -926,15 +926,15 @@ export function NetworkPage() {
         <div className="mt-8">
           {loading ? (
             <div className="py-24 text-center flex flex-col items-center justify-center">
-              <RefreshCw className="w-6 h-6 text-[#FA5D00] animate-spin mb-3" />
+              <RefreshCw className="w-6 h-6 text-[#7543E3] animate-spin mb-3" />
               <p className="font-mono text-xs text-zinc-500">Loading registered startups...</p>
             </div>
           ) : filteredStartups.length === 0 ? (
-            <div className="py-20 text-center rounded-3xl border-2 border-dashed border-zinc-200 dark:border-zinc-800 p-8">
-              <div className="w-12 h-12 rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 flex items-center justify-center text-zinc-400 mx-auto mb-3">
-                <Rocket className="w-5 h-5 text-[#FA5D00]" />
+            <div className="py-20 text-center rounded-3xl border-2 border-dashed border-zinc-200 border-[#CBC3D7] p-8">
+              <div className="w-12 h-12 rounded-2xl border border-dashed border-zinc-300 border-[#CBC3D7] flex items-center justify-center text-zinc-400 mx-auto mb-3">
+                <Rocket className="w-5 h-5 text-[#7543E3]" />
               </div>
-              <h3 className="font-serif text-2xl text-zinc-900 dark:text-zinc-100">No projects match filter</h3>
+              <h3 className="font-serif text-2xl text-zinc-900 text-[#15141A]">No projects match filter</h3>
               <p className="mt-1 font-sans text-xs text-zinc-500">
                 Try a different keyword or category, or submit your own project.
               </p>
@@ -943,7 +943,7 @@ export function NetworkPage() {
                   if (!currentUser) setShowAuthModal(true)
                   else setShowPostModal(true)
                 }}
-                className="mt-5 inline-flex items-center gap-2 px-6 py-2 rounded-full bg-[#FA5D00] text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#ff7524] transition-colors cursor-pointer"
+                className="mt-5 inline-flex items-center gap-2 px-6 py-2 rounded-full bg-[#7543E3] text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#ff7524] transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>List a Project</span>
@@ -968,19 +968,19 @@ export function NetworkPage() {
                     onClick={() => selectStartupWithUrl(item)}
                     className={`group relative p-6 sm:p-7 rounded-3xl border-2 transition-all flex flex-col justify-between shadow-sm hover:shadow-md cursor-pointer ${
                       isAiMatch
-                        ? "border-[#FA5D00] ring-2 ring-[#FA5D00]/60 bg-orange-500/10 shadow-xl shadow-[#FA5D00]/20"
+                        ? "border-[#7543E3] ring-2 ring-[#7543E3]/60 bg-[#7543E3]/10 shadow-xl shadow-[#7543E3]/20"
                         : item.is_featured
-                        ? "border-[#FA5D00] dark:border-[#FA5D00] bg-orange-500/10 dark:bg-orange-500/10 shadow-xl shadow-orange-400/10 ring-2 ring-orange-400/20"
-                        : "border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/60 hover:border-[#FA5D00] dark:hover:border-[#FA5D00]"
+                        ? "border-[#7543E3] dark:border-[#7543E3] bg-[#7543E3]/10 dark:bg-[#7543E3]/10 shadow-xl shadow-orange-400/10 ring-2 ring-orange-400/20"
+                        : "border-zinc-200 border-[#CBC3D7] bg-white/70 bg-[#F8F1FF]/60 hover:border-[#7543E3] dark:hover:border-[#7543E3]"
                     }`}
                   >
                     {isAiMatch ? (
-                      <div className="absolute -top-3.5 left-6 px-3 py-0.5 rounded-full bg-[#FA5D00] text-white font-mono text-[10px] font-black uppercase tracking-wider shadow-md flex items-center gap-1 border border-black/20">
+                      <div className="absolute -top-3.5 left-6 px-3 py-0.5 rounded-full bg-[#7543E3] text-white font-mono text-[10px] font-black uppercase tracking-wider shadow-md flex items-center gap-1 border border-black/20">
                         <Sparkles className="w-3 h-3 fill-black text-black" />
                         <span>AI RECOMMENDED</span>
                       </div>
                     ) : item.is_featured && (
-                      <div className="absolute -top-3.5 left-6 px-3 py-0.5 rounded-full bg-[#FA5D00] text-white font-mono text-[10px] font-black uppercase tracking-wider shadow-md flex items-center gap-1 border border-black/20">
+                      <div className="absolute -top-3.5 left-6 px-3 py-0.5 rounded-full bg-[#7543E3] text-white font-mono text-[10px] font-black uppercase tracking-wider shadow-md flex items-center gap-1 border border-black/20">
                         <Flame className="w-3.5 h-3.5 fill-black text-black" />
                         <span>BOOSTED · 1 WEEK PIN</span>
                       </div>
@@ -989,7 +989,7 @@ export function NetworkPage() {
                       {/* Top Bar: Category, Stage, Screenshot Snap & External Link */}
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <div className="inline-flex items-center gap-2">
-                          <span className="px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950/60 text-[#FA5D00] font-mono text-[10px] font-bold uppercase tracking-wider border border-orange-200 dark:border-orange-900/50">
+                          <span className="px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950/60 text-[#7543E3] font-mono text-[10px] font-bold uppercase tracking-wider border border-[#CBC3D7] dark:border-orange-900/50">
                             {item.category}
                           </span>
                           <span className="inline-flex items-center gap-1 font-mono text-[10px] text-zinc-500 uppercase font-semibold">
@@ -998,7 +998,7 @@ export function NetworkPage() {
                                 item.stage?.toLowerCase() === "live"
                                   ? "bg-emerald-500"
                                   : item.stage?.toLowerCase() === "beta"
-                                  ? "bg-[#FA5D00]"
+                                  ? "bg-[#7543E3]"
                                   : "bg-zinc-400"
                               }`}
                             />
@@ -1014,7 +1014,7 @@ export function NetworkPage() {
                             rel="noreferrer"
                             title="Open Startup Website"
                             onClick={(e) => e.stopPropagation()}
-                            className="p-1.5 rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 text-zinc-400 hover:text-[#FA5D00] hover:border-[#FA5D00] transition-colors"
+                            className="p-1.5 rounded-full border border-zinc-200 border-[#CBC3D7] bg-zinc-50 bg-[#F2EBF9] text-zinc-400 hover:text-[#7543E3] hover:border-[#7543E3] transition-colors"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
@@ -1029,7 +1029,7 @@ export function NetworkPage() {
                           className="w-8 h-8 rounded-xl flex-none"
                           textClassName="font-serif text-sm font-bold"
                         />
-                        <h2 className="font-serif text-2xl sm:text-3xl font-normal text-zinc-950 dark:text-zinc-50 group-hover:text-[#FA5D00] transition-colors truncate">
+                        <h2 className="font-serif text-2xl sm:text-3xl font-normal text-zinc-950 text-[#15141A] group-hover:text-[#7543E3] transition-colors truncate">
                           {item.name}
                         </h2>
                       </div>
@@ -1040,18 +1040,18 @@ export function NetworkPage() {
                           href={item.url.startsWith("http") ? item.url : `https://${item.url}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="hover:text-[#FA5D00] transition-colors underline underline-offset-2"
+                          className="hover:text-[#7543E3] transition-colors underline underline-offset-2"
                         >
                           {item.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                         </a>
                       </div>
 
                       {/* Problem Statement Card */}
-                      <div className="mt-4 p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/60 border border-zinc-200/80 dark:border-zinc-800/80">
-                        <span className="font-mono text-[9px] uppercase tracking-widest text-[#FA5D00] font-bold block mb-1">
+                      <div className="mt-4 p-4 rounded-2xl bg-zinc-50/90 dark:bg-zinc-950/60 border border-zinc-200/80 border-[#CBC3D7]/80">
+                        <span className="font-mono text-[9px] uppercase tracking-widest text-[#7543E3] font-bold block mb-1">
                           PROBLEM SOLVED:
                         </span>
-                        <p className="font-sans text-xs sm:text-[13px] text-zinc-700 dark:text-zinc-300 leading-relaxed line-clamp-4">
+                        <p className="font-sans text-xs sm:text-[13px] text-zinc-700 text-[#494454] leading-relaxed line-clamp-4">
                           {item.problem_solving}
                         </p>
                       </div>
@@ -1062,11 +1062,11 @@ export function NetworkPage() {
                       <div className="flex items-center justify-between gap-2 mb-2.5">
                         <Link
                           to={`/builder/${founderUser}`}
-                          className="flex items-center gap-2 font-mono text-xs text-zinc-900 dark:text-zinc-100 font-bold hover:text-[#FA5D00] transition-colors truncate"
+                          className="flex items-center gap-2 font-mono text-xs text-zinc-900 text-[#15141A] font-bold hover:text-[#7543E3] transition-colors truncate"
                           title={`View ${item.founder_name}'s profile`}
                         >
-                          <div className="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-tr from-[#FA5D00] to-amber-400 flex-none border border-black/10 dark:border-white/10 shadow-2xs"><img src={(item as any).avatar_url || (item as any).author_avatar || "https://api.dicebear.com/7.x/identicon/svg?seed=" + encodeURIComponent(founderUser)} alt={item.founder_name} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = "https://api.dicebear.com/7.x/identicon/svg?seed=" + encodeURIComponent(founderUser); }} /></div>
-                          <span className="truncate hover:underline underline-offset-4 decoration-[#FA5D00]">{item.founder_name}</span>
+                          <div className="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-tr from-[#7543E3] to-amber-400 flex-none border border-black/10 dark:border-white/10 shadow-2xs"><img src={(item as any).avatar_url || (item as any).author_avatar || "https://api.dicebear.com/7.x/identicon/svg?seed=" + encodeURIComponent(founderUser)} alt={item.founder_name} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = "https://api.dicebear.com/7.x/identicon/svg?seed=" + encodeURIComponent(founderUser); }} /></div>
+                          <span className="truncate hover:underline underline-offset-4 decoration-[#7543E3]">{item.founder_name}</span>
                           {((item as any).is_verified || (item as any).is_pro) && (
                             <VerifiedBadge size="sm" />
                           )}
@@ -1079,7 +1079,7 @@ export function NetworkPage() {
                           <a
                             href={`tel:${item.founder_phone}`}
                             title={`Call or WhatsApp: ${item.founder_phone}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border editorial-hairline bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-[#FA5D00] hover:border-[#FA5D00] transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border editorial-hairline bg-white bg-[#F2EBF9] text-zinc-700 text-[#494454] hover:text-[#7543E3] hover:border-[#7543E3] transition-colors"
                           >
                             <Phone className="w-3 h-3 text-emerald-500" />
                             <span>{item.founder_phone}</span>
@@ -1092,7 +1092,7 @@ export function NetworkPage() {
                             target="_blank"
                             rel="noreferrer"
                             title="Founder Website"
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border editorial-hairline bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-[#FA5D00] hover:border-[#FA5D00] transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border editorial-hairline bg-white bg-[#F2EBF9] text-zinc-700 text-[#494454] hover:text-[#7543E3] hover:border-[#7543E3] transition-colors"
                           >
                             <Globe className="w-3 h-3 text-blue-500" />
                             <span>Website</span>
@@ -1103,15 +1103,15 @@ export function NetworkPage() {
                           <a
                             href={`mailto:${item.founder_email}`}
                             title={`Email ${item.founder_email}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border editorial-hairline bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-[#FA5D00] hover:border-[#FA5D00] transition-colors"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border editorial-hairline bg-white bg-[#F2EBF9] text-zinc-700 text-[#494454] hover:text-[#7543E3] hover:border-[#7543E3] transition-colors"
                           >
-                            <Mail className="w-3 h-3 text-[#FA5D00]" />
+                            <Mail className="w-3 h-3 text-[#7543E3]" />
                             <span>Email</span>
                           </a>
                         )}
 
                         {item.founder_discord && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border editorial-hairline bg-white dark:bg-zinc-800 text-zinc-500">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border editorial-hairline bg-white bg-[#F2EBF9] text-zinc-500">
                             <MessageSquare className="w-3 h-3 text-[#5865F2]" />
                             <span>{item.founder_discord}</span>
                           </span>
@@ -1133,7 +1133,7 @@ export function NetworkPage() {
       {/* MODAL 1: AUTH (SIGN UP / SIGN IN) */}
       {showAuthModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-md rounded-3xl border-2 border-black dark:border-zinc-700 bg-white dark:bg-[#09090b] p-6 sm:p-8 shadow-2xl">
+          <div className="relative w-full max-w-md rounded-3xl border-2 border-black border-[#CBC3D7] bg-white bg-white p-6 sm:p-8 shadow-2xl">
             <button
               onClick={() => setShowAuthModal(false)}
               className="absolute top-5 right-5 p-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-black dark:hover:text-white"
@@ -1142,12 +1142,12 @@ export function NetworkPage() {
             </button>
 
             {/* Tab switch */}
-            <div className="flex items-center gap-2 mb-6 p-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border editorial-hairline w-fit">
+            <div className="flex items-center gap-2 mb-6 p-1 rounded-full bg-zinc-100 bg-[#F8F1FF] border editorial-hairline w-fit">
               <button
                 type="button"
                 onClick={() => setAuthMode("signup")}
                 className={`px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase transition-all cursor-pointer ${
-                  authMode === "signup" ? "bg-[#FA5D00] text-black" : "text-zinc-500 hover:text-black dark:hover:text-white"
+                  authMode === "signup" ? "bg-[#7543E3] text-black" : "text-zinc-500 hover:text-black dark:hover:text-white"
                 }`}
               >
                 Sign Up
@@ -1156,14 +1156,14 @@ export function NetworkPage() {
                 type="button"
                 onClick={() => setAuthMode("login")}
                 className={`px-4 py-1.5 rounded-full font-mono text-xs font-bold uppercase transition-all cursor-pointer ${
-                  authMode === "login" ? "bg-[#FA5D00] text-black" : "text-zinc-500 hover:text-black dark:hover:text-white"
+                  authMode === "login" ? "bg-[#7543E3] text-black" : "text-zinc-500 hover:text-black dark:hover:text-white"
                 }`}
               >
                 Sign In
               </button>
             </div>
 
-            <h2 className="font-serif text-3xl text-zinc-950 dark:text-zinc-50 font-normal">
+            <h2 className="font-serif text-3xl text-zinc-950 text-[#15141A] font-normal">
               {authMode === "signup" ? "Join the Founder Network" : "Welcome Back"}
             </h2>
             <p className="mt-1 font-sans text-xs text-zinc-500">
@@ -1183,7 +1183,7 @@ export function NetworkPage() {
               <button
                 type="button"
                 onClick={() => networkApi.signInWithGoogle()}
-                className="w-full py-2.5 px-4 rounded-xl border-2 border-black dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center justify-center gap-2.5 hover:bg-zinc-50 dark:hover:bg-zinc-800 active:scale-[0.99] transition-all shadow-sm cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl border-2 border-black border-[#CBC3D7] bg-white bg-[#F8F1FF] font-mono text-xs font-bold text-zinc-900 text-[#15141A] flex items-center justify-center gap-2.5 hover:bg-zinc-50 dark:hover:bg-zinc-800 active:scale-[0.99] transition-all shadow-sm cursor-pointer"
               >
                 <svg className="w-4 h-4 flex-none" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -1197,7 +1197,7 @@ export function NetworkPage() {
               <button
                 type="button"
                 onClick={() => networkApi.signInWithGitHub()}
-                className="w-full py-2.5 px-4 rounded-xl border-2 border-black dark:border-zinc-700 bg-white dark:bg-zinc-900 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100 flex items-center justify-center gap-2.5 hover:bg-zinc-50 dark:hover:bg-zinc-800 active:scale-[0.99] transition-all shadow-sm cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl border-2 border-black border-[#CBC3D7] bg-white bg-[#F8F1FF] font-mono text-xs font-bold text-zinc-900 text-[#15141A] flex items-center justify-center gap-2.5 hover:bg-zinc-50 dark:hover:bg-zinc-800 active:scale-[0.99] transition-all shadow-sm cursor-pointer"
               >
                 <GithubIcon className="w-4 h-4 flex-none" />
                 <span>Continue with GitHub</span>
@@ -1208,7 +1208,7 @@ export function NetworkPage() {
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t editorial-hairline" />
               </div>
-              <span className="relative px-3 bg-white dark:bg-[#09090b] font-mono text-[10px] text-zinc-400 uppercase tracking-widest">
+              <span className="relative px-3 bg-white bg-white font-mono text-[10px] text-zinc-400 uppercase tracking-widest">
                 OR WITH EMAIL
               </span>
             </div>
@@ -1217,20 +1217,20 @@ export function NetworkPage() {
               {authMode === "signup" && (
                 <>
                   <div>
-                    <label className="block text-zinc-600 dark:text-zinc-400 mb-1">YOUR NAME *</label>
+                    <label className="block text-zinc-600 text-[#494454] mb-1">YOUR NAME *</label>
                     <input
                       type="text"
                       required
                       value={authForm.name}
                       onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })}
                       placeholder="Aditya Prasad"
-                      className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-zinc-600 dark:text-zinc-400 mb-1">CHOOSE USERNAME *</label>
-                    <div className="flex items-center rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 px-3">
+                    <label className="block text-zinc-600 text-[#494454] mb-1">CHOOSE USERNAME *</label>
+                    <div className="flex items-center rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] px-3">
                       <span className="text-zinc-400 mr-1">@</span>
                       <input
                         type="text"
@@ -1243,7 +1243,7 @@ export function NetworkPage() {
                           })
                         }
                         placeholder="aditya"
-                        className="w-full py-2.5 bg-transparent text-zinc-900 dark:text-zinc-100 focus:outline-none"
+                        className="w-full py-2.5 bg-transparent text-zinc-900 text-[#15141A] focus:outline-none"
                       />
                     </div>
                     <span className="text-[10px] text-zinc-400 mt-0.5 block">
@@ -1254,33 +1254,33 @@ export function NetworkPage() {
               )}
 
               <div>
-                <label className="block text-zinc-600 dark:text-zinc-400 mb-1">EMAIL ADDRESS *</label>
+                <label className="block text-zinc-600 text-[#494454] mb-1">EMAIL ADDRESS *</label>
                 <input
                   type="email"
                   required
                   value={authForm.email}
                   onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
                   placeholder="founder@example.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-600 dark:text-zinc-400 mb-1">PASSWORD *</label>
+                <label className="block text-zinc-600 text-[#494454] mb-1">PASSWORD *</label>
                 <input
                   type="password"
                   required
                   value={authForm.password}
                   onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
                   placeholder="••••••••"
-                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={authLoading}
-                className="w-full mt-4 py-3 rounded-full bg-[#FA5D00] text-black font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-md cursor-pointer disabled:opacity-50"
+                className="w-full mt-4 py-3 rounded-full bg-[#7543E3] text-black font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-md cursor-pointer disabled:opacity-50"
               >
                 {authLoading ? "Processing..." : authMode === "signup" ? "Create Account & Go to Profile →" : "Sign In"}
               </button>
@@ -1292,7 +1292,7 @@ export function NetworkPage() {
       {/* MODAL 2: POST STARTUP */}
       {showPostModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-lg rounded-3xl border-2 border-black dark:border-zinc-700 bg-white dark:bg-[#09090b] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="relative w-full max-w-lg rounded-3xl border-2 border-black border-[#CBC3D7] bg-white bg-white p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setShowPostModal(false)}
               className="absolute top-5 right-5 p-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-black dark:hover:text-white"
@@ -1300,11 +1300,11 @@ export function NetworkPage() {
               <X className="w-5 h-5" />
             </button>
 
-            <span className="font-mono text-xs text-[#FA5D00] font-bold uppercase tracking-wider">
+            <span className="font-mono text-xs text-[#7543E3] font-bold uppercase tracking-wider">
               NEW LISTING
             </span>
-            <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-zinc-950 dark:text-zinc-50 font-normal">
-              List Your Project<span className="text-[#FA5D00]">.</span>
+            <h2 className="mt-1 font-serif text-3xl sm:text-4xl text-zinc-950 text-[#15141A] font-normal">
+              List Your Project<span className="text-[#7543E3]">.</span>
             </h2>
             <p className="mt-1 font-sans text-xs text-zinc-500">
               Submit your project so fellow builders, hackathon peers, and mentors can find and contact you.
@@ -1319,18 +1319,18 @@ export function NetworkPage() {
             <form onSubmit={handlePostStartup} className="mt-6 space-y-4 font-mono text-xs">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-zinc-600 dark:text-zinc-400 font-bold text-[11px]">
+                  <label className="text-zinc-600 text-[#494454] font-bold text-[11px]">
                     PROJECT URL / REPOSITORY *
                   </label>
                   {inspectingLink ? (
-                    <span className="text-[10px] text-[#FA5D00] font-bold flex items-center gap-1 animate-pulse">
+                    <span className="text-[10px] text-[#7543E3] font-bold flex items-center gap-1 animate-pulse">
                       <RefreshCw className="w-3 h-3 animate-spin" /> Fetching details...
                     </span>
                   ) : startupForm.url && (
                     <button
                       type="button"
                       onClick={() => handleInspectUrl(startupForm.url)}
-                      className="text-[10px] text-[#FF8C42] dark:text-[#FA5D00] hover:underline font-bold flex items-center gap-1 cursor-pointer"
+                      className="text-[10px] text-[#FF8C42] dark:text-[#7543E3] hover:underline font-bold flex items-center gap-1 cursor-pointer"
                     >
                       <Sparkles className="w-3 h-3 fill-current" /> Auto-fetch details
                     </button>
@@ -1355,7 +1355,7 @@ export function NetworkPage() {
                       }
                     }}
                     placeholder="https://myproject.com or github.com/user/repo"
-                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                    className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                   />
                   <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
                     {startupForm.url && (startupForm.url.startsWith("http") || startupForm.url.includes(".")) ? (
@@ -1375,43 +1375,43 @@ export function NetworkPage() {
                   </div>
                 </div>
                 {inspectNotice && (
-                  <p className="mt-1 text-[11px] text-[#FF8C42] dark:text-[#FA5D00] font-mono animate-in fade-in">
+                  <p className="mt-1 text-[11px] text-[#FF8C42] dark:text-[#7543E3] font-mono animate-in fade-in">
                     {inspectNotice}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-zinc-600 dark:text-zinc-400 mb-1">STARTUP / PROJECT NAME *</label>
+                <label className="block text-zinc-600 text-[#494454] mb-1">STARTUP / PROJECT NAME *</label>
                 <input
                   type="text"
                   required
                   value={startupForm.name}
                   onChange={(e) => setStartupForm({ ...startupForm, name: e.target.value })}
                   placeholder="e.g. PulseKit"
-                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-600 dark:text-zinc-400 mb-1">WHAT PROBLEM ARE YOU SOLVING? *</label>
+                <label className="block text-zinc-600 text-[#494454] mb-1">WHAT PROBLEM ARE YOU SOLVING? *</label>
                 <textarea
                   required
                   rows={3}
                   value={startupForm.problem_solving}
                   onChange={(e) => setStartupForm({ ...startupForm, problem_solving: e.target.value })}
                   placeholder="Explain the technical problem and how your build solves it..."
-                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-zinc-600 dark:text-zinc-400 mb-1">CATEGORY</label>
+                  <label className="block text-zinc-600 text-[#494454] mb-1">CATEGORY</label>
                   <select
                     value={startupForm.category}
                     onChange={(e) => setStartupForm({ ...startupForm, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                   >
                     <option value="Software">Software</option>
                     <option value="Hardware">Hardware</option>
@@ -1422,11 +1422,11 @@ export function NetworkPage() {
                 </div>
 
                 <div>
-                  <label className="block text-zinc-600 dark:text-zinc-400 mb-1">STAGE</label>
+                  <label className="block text-zinc-600 text-[#494454] mb-1">STAGE</label>
                   <select
                     value={startupForm.stage}
                     onChange={(e) => setStartupForm({ ...startupForm, stage: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                   >
                     <option value="Prototype">Prototype</option>
                     <option value="Beta">Beta</option>
@@ -1442,47 +1442,47 @@ export function NetworkPage() {
 
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-zinc-600 dark:text-zinc-400 mb-1">FOUNDER NAME</label>
+                    <label className="block text-zinc-600 text-[#494454] mb-1">FOUNDER NAME</label>
                     <input
                       type="text"
                       value={startupForm.founder_name}
                       onChange={(e) => setStartupForm({ ...startupForm, founder_name: e.target.value })}
                       placeholder={currentUser?.name || "Your Name"}
-                      className="w-full px-3.5 py-2 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                      className="w-full px-3.5 py-2 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-zinc-600 dark:text-zinc-400 mb-1">PHONE / WHATSAPP</label>
+                      <label className="block text-zinc-600 text-[#494454] mb-1">PHONE / WHATSAPP</label>
                       <input
                         type="text"
                         value={startupForm.founder_phone}
                         onChange={(e) => setStartupForm({ ...startupForm, founder_phone: e.target.value })}
                         placeholder="+91..."
-                        className="w-full px-3.5 py-2 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                        className="w-full px-3.5 py-2 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                       />
                     </div>
                     <div>
-                      <label className="block text-zinc-600 dark:text-zinc-400 mb-1">WEBSITE</label>
+                      <label className="block text-zinc-600 text-[#494454] mb-1">WEBSITE</label>
                       <input
                         type="text"
                         value={startupForm.founder_website}
                         onChange={(e) => setStartupForm({ ...startupForm, founder_website: e.target.value })}
                         placeholder="https://..."
-                        className="w-full px-3.5 py-2 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                        className="w-full px-3.5 py-2 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-zinc-600 dark:text-zinc-400 mb-1">DISCORD HANDLE</label>
+                    <label className="block text-zinc-600 text-[#494454] mb-1">DISCORD HANDLE</label>
                     <input
                       type="text"
                       value={startupForm.founder_discord}
                       onChange={(e) => setStartupForm({ ...startupForm, founder_discord: e.target.value })}
                       placeholder="user_dev"
-                      className="w-full px-3.5 py-2 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                      className="w-full px-3.5 py-2 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                     />
                   </div>
                 </div>
@@ -1491,7 +1491,7 @@ export function NetworkPage() {
               <button
                 type="submit"
                 disabled={postLoading}
-                className="w-full mt-4 py-3 rounded-full bg-[#FA5D00] text-black font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-md cursor-pointer disabled:opacity-50"
+                className="w-full mt-4 py-3 rounded-full bg-[#7543E3] text-black font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-md cursor-pointer disabled:opacity-50"
               >
                 {postLoading ? "Submitting..." : "Publish Startup Listing"}
               </button>
@@ -1503,7 +1503,7 @@ export function NetworkPage() {
       {/* MODAL 3: EDIT PROFILE */}
       {showProfileModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
-          <div className="relative w-full max-w-md rounded-3xl border-2 border-black dark:border-zinc-700 bg-white dark:bg-[#09090b] p-6 sm:p-8 shadow-2xl">
+          <div className="relative w-full max-w-md rounded-3xl border-2 border-black border-[#CBC3D7] bg-white bg-white p-6 sm:p-8 shadow-2xl">
             <button
               onClick={() => setShowProfileModal(false)}
               className="absolute top-5 right-5 p-1 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-400 hover:text-black dark:hover:text-white"
@@ -1511,11 +1511,11 @@ export function NetworkPage() {
               <X className="w-5 h-5" />
             </button>
 
-            <span className="font-mono text-xs text-[#FA5D00] font-bold uppercase tracking-wider">
+            <span className="font-mono text-xs text-[#7543E3] font-bold uppercase tracking-wider">
               FOUNDER PROFILE
             </span>
-            <h2 className="mt-1 font-serif text-3xl text-zinc-950 dark:text-zinc-50 font-normal">
-              Edit Details<span className="text-[#FA5D00]">.</span>
+            <h2 className="mt-1 font-serif text-3xl text-zinc-950 text-[#15141A] font-normal">
+              Edit Details<span className="text-[#7543E3]">.</span>
             </h2>
             <p className="mt-1 font-sans text-xs text-zinc-500">
               Update how other founders reach out to you.
@@ -1529,17 +1529,17 @@ export function NetworkPage() {
 
             <form onSubmit={handleProfileSubmit} className="mt-5 space-y-3 font-mono text-xs">
               <div>
-                <label className="block text-zinc-600 dark:text-zinc-400 mb-1">NAME</label>
+                <label className="block text-zinc-600 text-[#494454] mb-1">NAME</label>
                 <input
                   type="text"
                   value={profileForm.name}
                   onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-600 dark:text-zinc-400 mb-1">USERNAME (@handle)</label>
+                <label className="block text-zinc-600 text-[#494454] mb-1">USERNAME (@handle)</label>
                 <input
                   type="text"
                   value={profileForm.username}
@@ -1549,62 +1549,62 @@ export function NetworkPage() {
                       username: e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""),
                     })
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-zinc-600 dark:text-zinc-400 mb-1">PHONE</label>
+                  <label className="block text-zinc-600 text-[#494454] mb-1">PHONE</label>
                   <input
                     type="text"
                     value={profileForm.phone}
                     onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                   />
                 </div>
                 <div>
-                  <label className="block text-zinc-600 dark:text-zinc-400 mb-1">WEBSITE</label>
+                  <label className="block text-zinc-600 text-[#494454] mb-1">WEBSITE</label>
                   <input
                     type="text"
                     value={profileForm.website}
                     onChange={(e) => setProfileForm({ ...profileForm, website: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-zinc-600 dark:text-zinc-400 mb-1">DISCORD</label>
+                <label className="block text-zinc-600 text-[#494454] mb-1">DISCORD</label>
                 <input
                   type="text"
                   value={profileForm.discord}
                   onChange={(e) => setProfileForm({ ...profileForm, discord: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-600 dark:text-zinc-400 mb-1">SHORT BIO</label>
+                <label className="block text-zinc-600 text-[#494454] mb-1">SHORT BIO</label>
                 <textarea
                   rows={2}
                   value={profileForm.bio}
                   onChange={(e) => setProfileForm({ ...profileForm, bio: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#FA5D00]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border editorial-hairline bg-zinc-50 bg-[#F8F1FF] text-zinc-900 text-[#15141A] focus:outline-none focus:border-[#7543E3]"
                 />
               </div>
 
               <div className="flex gap-2 pt-2">
                 <Link
                   to={`/builder/${currentUser?.username}`}
-                  className="flex-1 py-2.5 rounded-full border editorial-hairline text-center text-zinc-700 dark:text-zinc-300 font-bold hover:border-[#FA5D00]"
+                  className="flex-1 py-2.5 rounded-full border editorial-hairline text-center text-zinc-700 text-[#494454] font-bold hover:border-[#7543E3]"
                 >
                   View Public Profile
                 </Link>
                 <button
                   type="submit"
                   disabled={profileLoading}
-                  className="flex-1 py-2.5 rounded-full bg-[#FA5D00] text-black font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-2.5 rounded-full bg-[#7543E3] text-black font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow cursor-pointer disabled:opacity-50"
                 >
                   {profileLoading ? "Saving..." : "Save Changes"}
                 </button>
@@ -1636,10 +1636,10 @@ export function NetworkPage() {
               <StartupFavicon
                 name={prevStartup.name}
                 url={prevStartup.url}
-                className="w-12 h-12 rounded-2xl group-hover:scale-105 group-hover:border-[#FA5D00] transition-all"
+                className="w-12 h-12 rounded-2xl group-hover:scale-105 group-hover:border-[#7543E3] transition-all"
                 textClassName="font-serif text-lg font-bold"
               />
-              <div className="px-2.5 py-1 rounded-full bg-black/80 border border-zinc-700 text-white font-mono text-[11px] font-medium flex items-center gap-1 group-hover:text-[#FA5D00] transition-colors shadow-md">
+              <div className="px-2.5 py-1 rounded-full bg-black/80 border border-zinc-700 text-white font-mono text-[11px] font-medium flex items-center gap-1 group-hover:text-[#7543E3] transition-colors shadow-md">
                 <ArrowLeft className="w-3 h-3" />
                 <span>Prev</span>
               </div>
@@ -1658,10 +1658,10 @@ export function NetworkPage() {
               <StartupFavicon
                 name={nextStartup.name}
                 url={nextStartup.url}
-                className="w-12 h-12 rounded-2xl group-hover:scale-105 group-hover:border-[#FA5D00] transition-all"
+                className="w-12 h-12 rounded-2xl group-hover:scale-105 group-hover:border-[#7543E3] transition-all"
                 textClassName="font-serif text-lg font-bold"
               />
-              <div className="px-2.5 py-1 rounded-full bg-black/80 border border-zinc-700 text-white font-mono text-[11px] font-medium flex items-center gap-1 group-hover:text-[#FA5D00] transition-colors shadow-md">
+              <div className="px-2.5 py-1 rounded-full bg-black/80 border border-zinc-700 text-white font-mono text-[11px] font-medium flex items-center gap-1 group-hover:text-[#7543E3] transition-colors shadow-md">
                 <span>Next</span>
                 <ArrowRight className="w-3 h-3" />
               </div>
@@ -1670,7 +1670,7 @@ export function NetworkPage() {
 
           {/* Main Modal Card */}
           <div 
-            className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111113] shadow-2xl overflow-hidden"
+            className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-zinc-200 border-[#CBC3D7] bg-white dark:bg-[#111113] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Right Controls Bar */}
@@ -1678,14 +1678,14 @@ export function NetworkPage() {
               <button
                 onClick={(e) => toggleFavoriteStartup(selectedStartup.id, e)}
                 title={favorites.includes(selectedStartup.id) ? "Remove bookmark" : "Bookmark startup"}
-                className="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-750 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md text-zinc-600 dark:text-zinc-300 hover:text-[#FA5D00] dark:hover:text-[#FA5D00] transition-colors flex items-center justify-center cursor-pointer shadow-xs"
+                className="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-750 bg-white/80 bg-[#F8F1FF]/80 backdrop-blur-md text-zinc-600 text-[#494454] hover:text-[#7543E3] dark:hover:text-[#7543E3] transition-colors flex items-center justify-center cursor-pointer shadow-xs"
               >
-                <Bookmark className={`w-4 h-4 ${favorites.includes(selectedStartup.id) ? "fill-[#FA5D00] text-[#FA5D00]" : ""}`} />
+                <Bookmark className={`w-4 h-4 ${favorites.includes(selectedStartup.id) ? "fill-[#7543E3] text-[#7543E3]" : ""}`} />
               </button>
 
               <button
                 onClick={() => selectStartupWithUrl(null)}
-                className="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-750 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors flex items-center justify-center cursor-pointer shadow-xs"
+                className="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-750 bg-white/80 bg-[#F8F1FF]/80 backdrop-blur-md text-zinc-600 text-[#494454] hover:text-black dark:hover:text-white transition-colors flex items-center justify-center cursor-pointer shadow-xs"
                 title="Close"
               >
                 <X className="w-4 h-4" />
@@ -1705,10 +1705,10 @@ export function NetworkPage() {
                 />
 
                 <div>
-                  <h2 className="font-serif text-3xl sm:text-4xl text-zinc-950 dark:text-zinc-50 font-normal tracking-tight">
+                  <h2 className="font-serif text-3xl sm:text-4xl text-zinc-950 text-[#15141A] font-normal tracking-tight">
                     {selectedStartup.name}
                   </h2>
-                  <p className="mt-1 font-sans text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed">
+                  <p className="mt-1 font-sans text-xs sm:text-sm text-zinc-600 text-[#494454] max-w-xl mx-auto leading-relaxed">
                     {selectedStartup.problem_solving}
                   </p>
                 </div>
@@ -1717,10 +1717,10 @@ export function NetworkPage() {
                 <div className="flex items-center justify-center gap-2 font-mono text-xs text-zinc-500">
                   <Link
                     to={`/builder/${selectedStartup.founder_username || selectedStartup.founder_name.toLowerCase().replace(/[^a-z0-9_-]/g, "")}`}
-                    className="inline-flex items-center gap-1.5 hover:text-[#FA5D00] transition-colors"
+                    className="inline-flex items-center gap-1.5 hover:text-[#7543E3] transition-colors"
                   >
-                    <div className="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-tr from-[#FA5D00] to-amber-400 flex-none border border-black/10 dark:border-white/10 shadow-2xs"><img src={(selectedStartup as any).avatar_url || (selectedStartup as any).author_avatar || "https://api.dicebear.com/7.x/identicon/svg?seed=" + encodeURIComponent(selectedStartup.founder_username || selectedStartup.founder_name)} alt={selectedStartup.founder_name} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = "https://api.dicebear.com/7.x/identicon/svg?seed=" + encodeURIComponent(selectedStartup.founder_username || selectedStartup.founder_name); }} /></div>
-                    <span className="font-bold text-zinc-900 dark:text-zinc-100 hover:underline underline-offset-4 decoration-[#FA5D00]">
+                    <div className="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-tr from-[#7543E3] to-amber-400 flex-none border border-black/10 dark:border-white/10 shadow-2xs"><img src={(selectedStartup as any).avatar_url || (selectedStartup as any).author_avatar || "https://api.dicebear.com/7.x/identicon/svg?seed=" + encodeURIComponent(selectedStartup.founder_username || selectedStartup.founder_name)} alt={selectedStartup.founder_name} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = "https://api.dicebear.com/7.x/identicon/svg?seed=" + encodeURIComponent(selectedStartup.founder_username || selectedStartup.founder_name); }} /></div>
+                    <span className="font-bold text-zinc-900 text-[#15141A] hover:underline underline-offset-4 decoration-[#7543E3]">
                       {selectedStartup.founder_name}
                     </span>
                     {(selectedStartup.is_featured || (selectedStartup as any).is_verified) && (
@@ -1738,7 +1738,7 @@ export function NetworkPage() {
                     href={selectedStartup.url.startsWith("http") ? selectedStartup.url : `https://${selectedStartup.url}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full border-2 border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100 shadow-sm transition-all"
+                    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full border-2 border-zinc-300 border-[#CBC3D7] bg-white bg-[#F8F1FF] hover:bg-zinc-100 dark:hover:bg-zinc-800 font-mono text-xs font-bold text-zinc-900 text-[#15141A] shadow-sm transition-all"
                   >
                     <span>Visit</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1746,7 +1746,7 @@ export function NetworkPage() {
 
                   <button
                     onClick={handleCopyStartupShareLink}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border-2 border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100 shadow-sm transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border-2 border-zinc-300 border-[#CBC3D7] bg-white bg-[#F8F1FF] hover:bg-zinc-100 dark:hover:bg-zinc-800 font-mono text-xs font-bold text-zinc-900 text-[#15141A] shadow-sm transition-all cursor-pointer"
                   >
                     {copiedLinkNotice ? (
                       <>
@@ -1764,28 +1764,28 @@ export function NetworkPage() {
               </div>
 
               {/* Main 2-Column Split: Details & Feedback (Left) vs Launchpad Card (Right) */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4 border-t border-zinc-200 border-[#CBC3D7]">
                 
                 {/* LEFT COLUMN: Problem Overview, Tags, Feedback & Comments */}
                 <div className="lg:col-span-7 space-y-6">
                   
                   {/* Problem Solving Wireframe Banner */}
-                  <div className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 relative overflow-hidden">
-                    <div className="flex items-center gap-2 mb-2 font-mono text-[10px] text-[#FA5D00] font-bold uppercase tracking-wider">
+                  <div className="p-6 rounded-2xl bg-zinc-50 bg-[#F8F1FF]/60 border border-zinc-200 border-[#CBC3D7] relative overflow-hidden">
+                    <div className="flex items-center gap-2 mb-2 font-mono text-[10px] text-[#7543E3] font-bold uppercase tracking-wider">
                       <Rocket className="w-3 h-3" />
                       <span>THE MISSION</span>
                     </div>
-                    <p className="font-sans text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed font-normal">
+                    <p className="font-sans text-sm text-zinc-800 text-[#15141A] leading-relaxed font-normal">
                       {selectedStartup.problem_solving}
                     </p>
                   </div>
 
                   {/* Badges Strip */}
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span className="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-950/60 text-[#FA5D00] font-bold uppercase border border-orange-200 dark:border-orange-900/50">
+                    <span className="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-950/60 text-[#7543E3] font-bold uppercase border border-[#CBC3D7] dark:border-orange-900/50">
                       {selectedStartup.category}
                     </span>
-                    <span className="px-3 py-1 rounded-full border editorial-hairline bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 font-semibold uppercase">
+                    <span className="px-3 py-1 rounded-full border editorial-hairline bg-white bg-[#F8F1FF] text-zinc-600 text-[#494454] font-semibold uppercase">
                       Stage: {selectedStartup.stage}
                     </span>
                   </div>
@@ -1795,7 +1795,7 @@ export function NetworkPage() {
                     {selectedStartup.founder_phone && (
                       <a
                         href={`tel:${selectedStartup.founder_phone}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border editorial-hairline bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-[#FA5D00] transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border editorial-hairline bg-white bg-[#F2EBF9] text-zinc-700 text-[#494454] hover:text-[#7543E3] transition-colors"
                       >
                         <Phone className="w-3.5 h-3.5 text-emerald-500" />
                         <span>{selectedStartup.founder_phone}</span>
@@ -1806,7 +1806,7 @@ export function NetworkPage() {
                         href={selectedStartup.founder_website.startsWith("http") ? selectedStartup.founder_website : `https://${selectedStartup.founder_website}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border editorial-hairline bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-[#FA5D00] transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border editorial-hairline bg-white bg-[#F2EBF9] text-zinc-700 text-[#494454] hover:text-[#7543E3] transition-colors"
                       >
                         <Globe className="w-3.5 h-3.5 text-blue-500" />
                         <span>Website</span>
@@ -1815,7 +1815,7 @@ export function NetworkPage() {
                     {selectedStartup.founder_email && (
                       <a
                         href={`mailto:${selectedStartup.founder_email}`}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border editorial-hairline bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-[#FA5D00] transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border editorial-hairline bg-white bg-[#F2EBF9] text-zinc-700 text-[#494454] hover:text-[#7543E3] transition-colors"
                       >
                         <Mail className="w-3.5 h-3.5 text-amber-500" />
                         <span>Email</span>
@@ -1825,22 +1825,22 @@ export function NetworkPage() {
 
                   {/* Community Feedback Input Box */}
                   {!currentUser ? (
-                    <div className="mt-4 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3 text-xs font-mono">
-                      <span className="text-zinc-600 dark:text-zinc-400">
+                    <div className="mt-4 p-4 rounded-2xl bg-zinc-50 bg-[#F8F1FF]/60 border border-zinc-200 border-[#CBC3D7] flex items-center justify-between gap-3 text-xs font-mono">
+                      <span className="text-zinc-600 text-[#494454]">
                         Sign in to leave verified feedback for this builder.
                       </span>
                       <button
                         type="button"
                         onClick={() => setShowAuthModal(true)}
-                        className="px-4 py-2 rounded-full bg-[#FA5D00] text-white font-bold uppercase tracking-wider hover:bg-[#ff7524] transition-colors cursor-pointer flex-none text-[11px]"
+                        className="px-4 py-2 rounded-full bg-[#7543E3] text-white font-bold uppercase tracking-wider hover:bg-[#ff7524] transition-colors cursor-pointer flex-none text-[11px]"
                       >
                         Sign In
                       </button>
                     </div>
                   ) : (
                     <form onSubmit={handlePostStartupComment} className="mt-4">
-                      <div className="flex items-center gap-2 p-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 shadow-2xs focus-within:ring-2 focus-within:ring-[#FA5D00]/60 transition-all">
-                        <div className="w-7 h-7 rounded-full bg-[#FA5D00] text-white font-mono text-xs font-black flex items-center justify-center flex-none ml-1 overflow-hidden">
+                      <div className="flex items-center gap-2 p-1.5 rounded-full border border-zinc-200 border-[#CBC3D7] bg-zinc-50 bg-[#F8F1FF]/90 shadow-2xs focus-within:ring-2 focus-within:ring-[#7543E3]/60 transition-all">
+                        <div className="w-7 h-7 rounded-full bg-[#7543E3] text-white font-mono text-xs font-black flex items-center justify-center flex-none ml-1 overflow-hidden">
                           {currentUser.avatar_url ? (
                             <img src={currentUser.avatar_url} alt={currentUser.name} className="w-full h-full object-cover" />
                           ) : (
@@ -1852,12 +1852,12 @@ export function NetworkPage() {
                           value={commentText}
                           onChange={(e) => setCommentText(e.target.value)}
                           placeholder="Share feedback or advice for this builder..."
-                          className="flex-grow bg-transparent font-sans text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none px-2"
+                          className="flex-grow bg-transparent font-sans text-xs sm:text-sm text-zinc-900 text-[#15141A] placeholder:text-zinc-400 focus:outline-none px-2"
                         />
                         <button
                           type="submit"
                           disabled={submittingComment || !commentText.trim()}
-                          className="w-8 h-8 rounded-full bg-[#FA5D00] text-white hover:bg-[#ff7524] active:scale-95 flex items-center justify-center transition-all cursor-pointer flex-none disabled:opacity-40"
+                          className="w-8 h-8 rounded-full bg-[#7543E3] text-white hover:bg-[#ff7524] active:scale-95 flex items-center justify-center transition-all cursor-pointer flex-none disabled:opacity-40"
                         >
                           <Send className="w-3.5 h-3.5" />
                         </button>
@@ -1871,9 +1871,9 @@ export function NetworkPage() {
                   )}
 
                   {/* Comments Header */}
-                  <div className="border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between font-mono text-xs font-bold tracking-wider pt-3 pb-2">
-                    <div className="text-zinc-900 dark:text-zinc-100 uppercase flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4 text-[#FA5D00]" />
+                  <div className="border-b border-zinc-200 border-[#CBC3D7] flex items-center justify-between font-mono text-xs font-bold tracking-wider pt-3 pb-2">
+                    <div className="text-zinc-900 text-[#15141A] uppercase flex items-center gap-2">
+                      <MessageSquare className="w-4 h-4 text-[#7543E3]" />
                       <span>Peer Reviews ({startupComments.length})</span>
                     </div>
                   </div>
@@ -1882,11 +1882,11 @@ export function NetworkPage() {
                   <div className="space-y-3 pt-2">
                     {loadingComments ? (
                       <div className="py-6 text-center text-xs font-mono text-zinc-400 flex items-center justify-center gap-2">
-                        <RefreshCw className="w-4 h-4 animate-spin text-[#FA5D00]" />
+                        <RefreshCw className="w-4 h-4 animate-spin text-[#7543E3]" />
                         <span>Loading feedback...</span>
                       </div>
                     ) : startupComments.length === 0 ? (
-                      <div className="py-8 text-center text-xs font-mono text-zinc-400 rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 p-4">
+                      <div className="py-8 text-center text-xs font-mono text-zinc-400 rounded-2xl border border-dashed border-zinc-200 border-[#CBC3D7] p-4">
                         No feedback yet. Be the first peer to leave a review!
                       </div>
                     ) : (
@@ -1899,14 +1899,14 @@ export function NetworkPage() {
                         return (
                           <div
                             key={c.id}
-                            className="p-4 rounded-2xl bg-zinc-50/80 dark:bg-zinc-900/50 border border-zinc-200/90 dark:border-zinc-800/90 space-y-2 hover:border-[#FA5D00]/40 transition-colors"
+                            className="p-4 rounded-2xl bg-zinc-50/80 bg-[#F8F1FF]/50 border border-zinc-200/90 border-[#CBC3D7]/90 space-y-2 hover:border-[#7543E3]/40 transition-colors"
                           >
                             <div className="flex items-center justify-between text-xs font-mono">
                               <div className="flex items-center gap-2">
                                 <img
                                   src={avatarUrl}
                                   alt={c.author_name}
-                                  className="w-5 h-5 rounded-full object-cover border border-zinc-200 dark:border-zinc-700"
+                                  className="w-5 h-5 rounded-full object-cover border border-zinc-200 border-[#CBC3D7]"
                                   onError={(e) => {
                                     ;(e.target as HTMLImageElement).src = `https://api.dicebear.com/7.x/identicon/svg?seed=${encodeURIComponent(
                                       c.author_name
@@ -1916,12 +1916,12 @@ export function NetworkPage() {
                                 {c.author_username ? (
                                   <Link
                                     to={`/builder/${c.author_username}`}
-                                    className="font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#FA5D00] transition-colors"
+                                    className="font-bold text-zinc-900 text-[#15141A] hover:text-[#7543E3] transition-colors"
                                   >
                                     {c.author_name}
                                   </Link>
                                 ) : (
-                                  <span className="font-bold text-zinc-900 dark:text-zinc-100">
+                                  <span className="font-bold text-zinc-900 text-[#15141A]">
                                     {c.author_name}
                                   </span>
                                 )}
@@ -1930,7 +1930,7 @@ export function NetworkPage() {
                                 {new Date(c.created_at).toLocaleDateString()}
                               </span>
                             </div>
-                            <p className="font-sans text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed pl-7">
+                            <p className="font-sans text-xs text-zinc-700 text-[#494454] leading-relaxed pl-7">
                               {c.content}
                             </p>
                           </div>
@@ -1942,12 +1942,12 @@ export function NetworkPage() {
 
                 {/* RIGHT COLUMN: Reco Labs Launchpad Card + Real Functional Rating */}
                 <div className="lg:col-span-5 space-y-4">
-                  <div className="p-5 sm:p-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40 shadow-xs space-y-5">
+                  <div className="p-5 sm:p-6 rounded-3xl border border-zinc-200 border-[#CBC3D7] bg-zinc-50/60 bg-[#F8F1FF]/40 shadow-xs space-y-5">
                     
                     {/* Real Launchpad Header */}
                     <div className="text-center pt-1">
-                      <div className="flex items-center justify-center gap-1.5 text-zinc-900 dark:text-zinc-100">
-                        <Award className="w-4 h-4 text-[#FA5D00]" />
+                      <div className="flex items-center justify-center gap-1.5 text-zinc-900 text-[#15141A]">
+                        <Award className="w-4 h-4 text-[#7543E3]" />
                         <h3 className="font-serif text-lg font-normal tracking-tight">
                           Builder <span className="font-sans font-light text-zinc-500 italic text-sm">Evaluation</span>
                         </h3>
@@ -1955,10 +1955,10 @@ export function NetworkPage() {
                     </div>
 
                     {/* Real Peer Activity: Comments Count & Real Commenter Avatars */}
-                    <div className="py-3 border-y border-zinc-200 dark:border-zinc-800 text-center space-y-2">
+                    <div className="py-3 border-y border-zinc-200 border-[#CBC3D7] text-center space-y-2">
                       <div className="flex items-center justify-center gap-2">
                         <MessageSquare className="w-4 h-4 text-zinc-400" />
-                        <span className="font-mono text-sm font-bold text-zinc-950 dark:text-zinc-50">
+                        <span className="font-mono text-sm font-bold text-zinc-950 text-[#15141A]">
                           {startupComments.length}
                         </span>
                         <span className="font-mono text-[11px] text-zinc-500 uppercase tracking-wider">
@@ -1985,19 +1985,19 @@ export function NetworkPage() {
                     </div>
 
                     {/* Functional Rating Scorecard */}
-                    <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950/80 border border-zinc-200 dark:border-zinc-800 space-y-3">
+                    <div className="p-4 rounded-2xl bg-white dark:bg-zinc-950/80 border border-zinc-200 border-[#CBC3D7] space-y-3">
                       {startupRatings && startupRatings.totalRatings > 0 ? (
                         <div className="grid grid-cols-12 gap-3 items-center">
                           {/* Overall Score */}
                           <div className="col-span-5 text-center">
-                            <div className="font-serif text-3xl font-normal text-zinc-950 dark:text-zinc-50 leading-none">
+                            <div className="font-serif text-3xl font-normal text-zinc-950 text-[#15141A] leading-none">
                               {Number(startupRatings.overall).toFixed(1)}
                             </div>
-                            <div className="flex items-center justify-center gap-0.5 text-[#FA5D00] mt-1.5">
+                            <div className="flex items-center justify-center gap-0.5 text-[#7543E3] mt-1.5">
                               {[1, 2, 3, 4, 5].map((s) => (
                                 <Star
                                   key={s}
-                                  className={`w-3 h-3 ${s <= Math.round(Number(startupRatings.overall)) ? 'fill-[#FA5D00] text-[#FA5D00]' : 'text-zinc-300 dark:text-zinc-700'}`}
+                                  className={`w-3 h-3 ${s <= Math.round(Number(startupRatings.overall)) ? 'fill-[#7543E3] text-[#7543E3]' : 'text-zinc-300 dark:text-zinc-700'}`}
                                 />
                               ))}
                             </div>
@@ -2009,40 +2009,40 @@ export function NetworkPage() {
                           {/* Breakdown Bars (Idea, Execution, Design) */}
                           <div className="col-span-7 space-y-2 font-mono text-[11px]">
                             <div>
-                              <div className="flex justify-between text-zinc-600 dark:text-zinc-300 mb-0.5">
+                              <div className="flex justify-between text-zinc-600 text-[#494454] mb-0.5">
                                 <span>Idea</span>
                                 <span className="font-bold">{Number(startupRatings.idea).toFixed(1)}</span>
                               </div>
-                              <div className="h-1.5 w-full bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                              <div className="h-1.5 w-full bg-zinc-200 bg-[#F2EBF9] rounded-full overflow-hidden">
                                 <div
                                   style={{ width: `${(Number(startupRatings.idea) / 5) * 100}%` }}
-                                  className="h-full bg-[#FA5D00] rounded-full"
+                                  className="h-full bg-[#7543E3] rounded-full"
                                 />
                               </div>
                             </div>
 
                             <div>
-                              <div className="flex justify-between text-zinc-600 dark:text-zinc-300 mb-0.5">
+                              <div className="flex justify-between text-zinc-600 text-[#494454] mb-0.5">
                                 <span>Execution</span>
                                 <span className="font-bold">{Number(startupRatings.execution).toFixed(1)}</span>
                               </div>
-                              <div className="h-1.5 w-full bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                              <div className="h-1.5 w-full bg-zinc-200 bg-[#F2EBF9] rounded-full overflow-hidden">
                                 <div
                                   style={{ width: `${(Number(startupRatings.execution) / 5) * 100}%` }}
-                                  className="h-full bg-[#FA5D00] rounded-full"
+                                  className="h-full bg-[#7543E3] rounded-full"
                                 />
                               </div>
                             </div>
 
                             <div>
-                              <div className="flex justify-between text-zinc-600 dark:text-zinc-300 mb-0.5">
+                              <div className="flex justify-between text-zinc-600 text-[#494454] mb-0.5">
                                 <span>Design</span>
                                 <span className="font-bold">{Number(startupRatings.design).toFixed(1)}</span>
                               </div>
-                              <div className="h-1.5 w-full bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                              <div className="h-1.5 w-full bg-zinc-200 bg-[#F2EBF9] rounded-full overflow-hidden">
                                 <div
                                   style={{ width: `${(Number(startupRatings.design) / 5) * 100}%` }}
-                                  className="h-full bg-[#FA5D00] rounded-full"
+                                  className="h-full bg-[#7543E3] rounded-full"
                                 />
                               </div>
                             </div>
@@ -2050,7 +2050,7 @@ export function NetworkPage() {
                         </div>
                       ) : (
                         <div className="py-3 text-center space-y-1 font-mono">
-                          <p className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
+                          <p className="text-xs font-bold text-zinc-800 text-[#15141A]">
                             No peer ratings yet
                           </p>
                           <p className="text-[10px] text-zinc-400">
@@ -2061,7 +2061,7 @@ export function NetworkPage() {
 
                       {/* Interactive Rating Form Dropdown */}
                       {showRatingInput ? (
-                        <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-3 font-mono text-xs animate-in fade-in">
+                        <div className="pt-3 border-t border-zinc-200 border-[#CBC3D7] space-y-3 font-mono text-xs animate-in fade-in">
                           <div className="flex items-center justify-between">
                             <span>Rate Idea:</span>
                             <div className="flex gap-1">
@@ -2070,7 +2070,7 @@ export function NetworkPage() {
                                   key={val}
                                   type="button"
                                   onClick={() => setUserRatingScores((prev) => ({ ...prev, idea: val }))}
-                                  className={`w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center ${userRatingScores.idea >= val ? 'bg-[#FA5D00] text-black' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}
+                                  className={`w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center ${userRatingScores.idea >= val ? 'bg-[#7543E3] text-black' : 'bg-zinc-200 bg-[#F2EBF9] text-zinc-500'}`}
                                 >
                                   {val}
                                 </button>
@@ -2086,7 +2086,7 @@ export function NetworkPage() {
                                   key={val}
                                   type="button"
                                   onClick={() => setUserRatingScores((prev) => ({ ...prev, execution: val }))}
-                                  className={`w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center ${userRatingScores.execution >= val ? 'bg-[#FA5D00] text-black' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}
+                                  className={`w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center ${userRatingScores.execution >= val ? 'bg-[#7543E3] text-black' : 'bg-zinc-200 bg-[#F2EBF9] text-zinc-500'}`}
                                 >
                                   {val}
                                 </button>
@@ -2102,7 +2102,7 @@ export function NetworkPage() {
                                   key={val}
                                   type="button"
                                   onClick={() => setUserRatingScores((prev) => ({ ...prev, design: val }))}
-                                  className={`w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center ${userRatingScores.design >= val ? 'bg-[#FA5D00] text-black' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}
+                                  className={`w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center ${userRatingScores.design >= val ? 'bg-[#7543E3] text-black' : 'bg-zinc-200 bg-[#F2EBF9] text-zinc-500'}`}
                                 >
                                   {val}
                                 </button>
@@ -2114,7 +2114,7 @@ export function NetworkPage() {
                             type="button"
                             onClick={handleSubmitRating}
                             disabled={submittingRating}
-                            className="w-full py-2 rounded-full bg-[#FA5D00] text-black font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-xs"
+                            className="w-full py-2 rounded-full bg-[#7543E3] text-black font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-xs"
                           >
                             {submittingRating ? "Submitting..." : "Submit Ratings"}
                           </button>
@@ -2123,7 +2123,7 @@ export function NetworkPage() {
                         <button
                           type="button"
                           onClick={() => setShowRatingInput(true)}
-                          className="w-full py-2.5 rounded-full bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono text-xs font-bold hover:bg-[#FA5D00] dark:hover:bg-[#FA5D00] dark:hover:text-black transition-colors cursor-pointer shadow-sm text-center"
+                          className="w-full py-2.5 rounded-full bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 font-mono text-xs font-bold hover:bg-[#7543E3] dark:hover:bg-[#7543E3] dark:hover:text-black transition-colors cursor-pointer shadow-sm text-center"
                         >
                           {ratingSubmittedNotice ? "★ Rating Submitted!" : "Rate Startup"}
                         </button>
@@ -2166,9 +2166,9 @@ export function NetworkPage() {
         }}
         title="List Project"
         aria-label="List Project"
-        className="fixed bottom-6 right-6 z-40 group w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#FA5D00] text-white hover:bg-[#ff7524] flex items-center justify-center shadow-2xl shadow-[#FA5D00]/40 border-2 border-black dark:border-zinc-800 transition-all hover:scale-110 active:scale-95 cursor-pointer"
+        className="fixed bottom-6 right-6 z-40 group w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#7543E3] text-white hover:bg-[#ff7524] flex items-center justify-center shadow-2xl shadow-[#7543E3]/40 border-2 border-black border-[#CBC3D7] transition-all hover:scale-110 active:scale-95 cursor-pointer"
       >
-        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-black text-[#FA5D00] flex items-center justify-center font-mono font-black text-base sm:text-lg border border-black/30 group-hover:rotate-90 transition-transform duration-200">
+        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-black text-[#7543E3] flex items-center justify-center font-mono font-black text-base sm:text-lg border border-black/30 group-hover:rotate-90 transition-transform duration-200">
           +
         </div>
       </button>

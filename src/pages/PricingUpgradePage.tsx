@@ -265,7 +265,7 @@ export function PricingUpgradePage() {
           coupon_code: couponResult?.valid ? couponResult.coupon?.code : undefined,
         },
         theme: {
-          color: "#FA5D00",
+          color: "#7543E3",
         },
         handler: async (response: any) => {
           try {
@@ -352,7 +352,7 @@ export function PricingUpgradePage() {
   const isAlreadyVerified = currentUser?.is_verified || currentUser?.is_pro
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#08080a] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-[#FA5D00] selection:text-black">
+    <div className="min-h-screen bg-white bg-white text-zinc-900 text-[#15141A] font-sans selection:bg-[#7543E3] selection:text-black">
       {/* Top Navbar */}
       
 
@@ -364,11 +364,11 @@ export function PricingUpgradePage() {
             <div className="flex items-center gap-3">
               <VerifiedBadge size="lg" />
               <div>
-                <h3 className="font-serif text-lg font-bold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
+                <h3 className="font-serif text-lg font-bold text-zinc-900 text-[#15141A] flex items-center gap-2">
                   <span>Your profile is currently Verified Pro!</span>
                 </h3>
-                <p className="font-mono text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
-                  Plan: <span className="text-[#FA5D00] font-bold uppercase">{currentUser?.plan || "Pro"}</span>
+                <p className="font-mono text-xs text-zinc-500 text-[#494454] mt-0.5">
+                  Plan: <span className="text-[#7543E3] font-bold uppercase">{currentUser?.plan || "Pro"}</span>
                   {currentUser?.plan_billing && ` · ${currentUser.plan_billing} billing`}
                   {currentUser?.subscription_end && (
                     <span> · Active until {new Date(currentUser.subscription_end).toLocaleDateString()}</span>
@@ -385,7 +385,7 @@ export function PricingUpgradePage() {
               </Link>
               <Link
                 to="/network"
-                className="px-4 py-2 rounded-full border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-semibold hover:border-[#FA5D00] transition-colors"
+                className="px-4 py-2 rounded-full border border-zinc-200 border-[#CBC3D7] font-mono text-xs font-semibold hover:border-[#7543E3] transition-colors"
               >
                 Pin Startup #1
               </Link>
@@ -395,30 +395,30 @@ export function PricingUpgradePage() {
 
         {/* Hero Section */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-950/40 text-[#FA5D00] border border-orange-200 dark:border-orange-900/60 font-mono text-xs font-bold uppercase tracking-wider mb-4">
-            <Sparkles className="w-3.5 h-3.5 fill-[#FA5D00]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-950/40 text-[#7543E3] border border-[#CBC3D7] dark:border-orange-900/60 font-mono text-xs font-bold uppercase tracking-wider mb-4">
+            <Sparkles className="w-3.5 h-3.5 fill-[#7543E3]" />
             <span>AUTHENTIC BUILDER CREDIBILITY</span>
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-6xl font-normal tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.1]">
+          <h1 className="font-serif text-4xl sm:text-6xl font-normal tracking-tight text-zinc-950 text-[#15141A] leading-[1.1]">
             Build in Public. <br />
-            <span className="font-bold underline decoration-[#FA5D00] decoration-wavy decoration-2">
+            <span className="font-bold underline decoration-[#7543E3] decoration-wavy decoration-2">
               Get Verified & Boosted.
             </span>
           </h1>
 
-          <p className="mt-4 sm:mt-6 font-sans text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 sm:mt-6 font-sans text-base sm:text-lg text-zinc-600 text-[#494454] max-w-2xl mx-auto leading-relaxed">
             Stand out in the global developer guild. Claim your official 12-scalloped seal Blue Tick, pin your startups to #1 on the Founder Network, and gain immediate founder authority.
           </p>
 
           {/* Billing Toggle */}
-          <div className="mt-8 inline-flex items-center p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-bold shadow-inner">
+          <div className="mt-8 inline-flex items-center p-1.5 rounded-full bg-zinc-100 bg-[#F8F1FF] border border-zinc-200 border-[#CBC3D7] font-mono text-xs font-bold shadow-inner">
             <button
               type="button"
               onClick={() => setBilling("monthly")}
               className={`px-5 py-2 rounded-full transition-all cursor-pointer ${
                 billing === "monthly"
-                  ? "bg-white dark:bg-[#18181b] text-zinc-900 dark:text-zinc-50 shadow-sm"
+                  ? "bg-white dark:bg-[#18181b] text-zinc-900 text-[#15141A] shadow-sm"
                   : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
               }`}
             >
@@ -429,12 +429,12 @@ export function PricingUpgradePage() {
               onClick={() => setBilling("yearly")}
               className={`px-5 py-2 rounded-full transition-all flex items-center gap-1.5 cursor-pointer ${
                 billing === "yearly"
-                  ? "bg-[#FA5D00] text-black shadow-md font-bold"
+                  ? "bg-[#7543E3] text-black shadow-md font-bold"
                   : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
               }`}
             >
               <span>Yearly Pass</span>
-              <span className="px-2 py-0.5 rounded-full bg-black text-[#FA5D00] text-[10px] font-mono tracking-tight uppercase font-extrabold">
+              <span className="px-2 py-0.5 rounded-full bg-black text-[#7543E3] text-[10px] font-mono tracking-tight uppercase font-extrabold">
                 SAVE 20%
               </span>
             </button>
@@ -497,25 +497,25 @@ export function PricingUpgradePage() {
             className="relative h-full cursor-pointer"
           >
             {/* Pill Tag */}
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-[#FA5D00] text-black font-mono text-[10px] font-extrabold uppercase tracking-widest shadow-md">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 px-3 py-1 rounded-full bg-[#7543E3] text-black font-mono text-[10px] font-extrabold uppercase tracking-widest shadow-md">
               MOST POPULAR FOR BUILDERS
             </div>
 
             <PixelCard
               variant="default"
-              colors={["#FA5D00", "#FF8C42", "#ffa65c"]}
-              glowColor="#FA5D00"
+              colors={["#7543E3", "#FF8C42", "#ffa65c"]}
+              glowColor="#7543E3"
               gap={6}
               speed={30}
               className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-200 text-zinc-100 shadow-2xl ${
                 selectedPlan === "pro"
-                  ? "bg-[#121216] border-2 border-[#FA5D00] ring-4 ring-orange-500/20"
+                  ? "bg-[#121216] border-2 border-[#7543E3] ring-4 ring-orange-500/20"
                   : "bg-[#0f0f13] border border-zinc-800 hover:border-zinc-600"
               }`}
             >
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-2">
-                  <div className="font-mono text-xs uppercase tracking-wider text-[#FA5D00] font-bold">
+                  <div className="font-mono text-xs uppercase tracking-wider text-[#7543E3] font-bold">
                     Indie & Solo Founders
                   </div>
                   <VerifiedBadge size="md" />
@@ -545,7 +545,7 @@ export function PricingUpgradePage() {
                 <div className="mt-8 space-y-3 font-mono text-xs">
                   {pricing.pro.features.map((feat, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 text-zinc-200">
-                      <Check className="w-4 h-4 text-[#FA5D00] flex-none mt-0.5" />
+                      <Check className="w-4 h-4 text-[#7543E3] flex-none mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -560,7 +560,7 @@ export function PricingUpgradePage() {
                     setSelectedPlan("pro")
                     setShowCheckoutModal(true)
                   }}
-                  className="w-full py-3.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-[#FA5D00] text-black hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
+                  className="w-full py-3.5 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-[#7543E3] text-black hover:opacity-90 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer"
                 >
                   <Zap className="w-4 h-4 fill-black" />
                   <span>Get Verified Pro</span>
@@ -653,17 +653,17 @@ export function PricingUpgradePage() {
             onClick={() => setShowCheckoutModal(false)}
           >
             <div
-              className="relative max-w-lg w-full max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-[#0c0c0e] border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden font-sans"
+              className="relative max-w-lg w-full max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-[#0c0c0e] border border-zinc-200 border-[#CBC3D7] shadow-2xl overflow-hidden font-sans"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="p-5 pb-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3 flex-none">
+              <div className="p-5 pb-3 border-b border-zinc-200 border-[#CBC3D7] flex items-center justify-between gap-3 flex-none">
                 <div>
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#FA5D00] uppercase font-bold tracking-wider">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#7543E3] uppercase font-bold tracking-wider">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>STEP 2 · INSTANT CHECKOUT</span>
                   </div>
-                  <h3 className="font-serif text-2xl font-bold text-zinc-950 dark:text-zinc-50">
+                  <h3 className="font-serif text-2xl font-bold text-zinc-950 text-[#15141A]">
                     {activePlan.name} ({billing})
                   </h3>
                 </div>
@@ -678,12 +678,12 @@ export function PricingUpgradePage() {
               {/* Modal Body (Scrollable if small phone) */}
               <div className="p-5 overflow-y-auto space-y-4">
                 {/* Billing Switcher in Modal */}
-                <div className="flex items-center gap-2 p-1 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 font-mono text-xs font-bold">
+                <div className="flex items-center gap-2 p-1 rounded-2xl bg-zinc-100 bg-[#F8F1FF] border border-zinc-200 border-[#CBC3D7] font-mono text-xs font-bold">
                   <button
                     type="button"
                     onClick={() => setBilling("monthly")}
                     className={`flex-1 py-2 px-3 rounded-xl transition-all cursor-pointer ${
-                      billing === "monthly" ? "bg-white dark:bg-zinc-800 text-black dark:text-white shadow-xs" : "text-zinc-500"
+                      billing === "monthly" ? "bg-white bg-[#F2EBF9] text-black dark:text-white shadow-xs" : "text-zinc-500"
                     }`}
                   >
                     Monthly (₹{activePlan.monthly.amountNum})
@@ -692,19 +692,19 @@ export function PricingUpgradePage() {
                     type="button"
                     onClick={() => setBilling("yearly")}
                     className={`flex-1 py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                      billing === "yearly" ? "bg-[#FA5D00] text-black shadow-xs font-bold" : "text-zinc-500"
+                      billing === "yearly" ? "bg-[#7543E3] text-black shadow-xs font-bold" : "text-zinc-500"
                     }`}
                   >
                     <span>Yearly (₹{activePlan.yearly.amountNum})</span>
-                    <span className="px-1.5 py-0.5 rounded-full bg-black text-[#FA5D00] text-[9px] font-black uppercase">
+                    <span className="px-1.5 py-0.5 rounded-full bg-black text-[#7543E3] text-[9px] font-black uppercase">
                       SAVE 16%
                     </span>
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
+                <div className="flex items-center justify-between border-b border-zinc-200 border-[#CBC3D7] pb-3">
                   <div>
-                    <div className="font-serif text-xl font-bold text-zinc-950 dark:text-zinc-50">
+                    <div className="font-serif text-xl font-bold text-zinc-950 text-[#15141A]">
                       {activePlan.name}
                     </div>
                     <div className="font-mono text-[11px] text-zinc-500">
@@ -713,7 +713,7 @@ export function PricingUpgradePage() {
                   </div>
                   <div className="text-right font-mono">
                     <div className="text-[11px] text-zinc-400 uppercase tracking-wider">Total payable</div>
-                    <div className="text-2xl font-extrabold text-[#FA5D00]">
+                    <div className="text-2xl font-extrabold text-[#7543E3]">
                       ₹{finalPriceNum}
                     </div>
                     {discountNum > 0 && (
@@ -725,14 +725,14 @@ export function PricingUpgradePage() {
                 </div>
 
           {/* Coupon Code Section */}
-          <div className="my-6 p-4 rounded-2xl bg-white dark:bg-[#121216] border border-zinc-200 dark:border-zinc-800">
+          <div className="my-6 p-4 rounded-2xl bg-white dark:bg-[#121216] border border-zinc-200 border-[#CBC3D7]">
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-xs font-bold flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300">
-                <Tag className="w-3.5 h-3.5 text-[#FA5D00]" />
+              <span className="font-mono text-xs font-bold flex items-center gap-1.5 text-zinc-700 text-[#494454]">
+                <Tag className="w-3.5 h-3.5 text-[#7543E3]" />
                 <span>Have a discount coupon?</span>
               </span>
               <span className="font-mono text-[10px] text-zinc-400">
-                Try <code className="text-[#FA5D00] font-bold">BUILDER50</code> or <code className="text-[#FA5D00] font-bold">RECO100</code>
+                Try <code className="text-[#7543E3] font-bold">BUILDER50</code> or <code className="text-[#7543E3] font-bold">RECO100</code>
               </span>
             </div>
 
@@ -759,7 +759,7 @@ export function PricingUpgradePage() {
                   placeholder="Enter code (e.g. BUILDER50)"
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                  className="flex-1 px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 font-mono text-xs text-zinc-900 dark:text-zinc-100 uppercase focus:outline-none focus:border-[#FA5D00]"
+                  className="flex-1 px-3.5 py-2 rounded-xl bg-zinc-50 bg-[#F8F1FF] border border-zinc-300 border-[#CBC3D7] font-mono text-xs text-zinc-900 text-[#15141A] uppercase focus:outline-none focus:border-[#7543E3]"
                 />
                 <button
                   type="submit"
@@ -787,7 +787,7 @@ export function PricingUpgradePage() {
                   <Check className="w-4 h-4" />
                   <span>100% Promo Code Applied!</span>
                 </div>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400 font-sans leading-relaxed">
+                <p className="text-[11px] text-zinc-600 text-[#494454] font-sans leading-relaxed">
                   Your coupon covered the entire cost. Total payable is ₹0. No payment or bank card required!
                 </p>
               </div>
@@ -826,8 +826,8 @@ export function PricingUpgradePage() {
               onClick={() => setPaymentMethod("razorpay")}
               className={`p-3.5 rounded-2xl border text-center transition-all cursor-pointer ${
                 paymentMethod === "razorpay"
-                  ? "bg-white dark:bg-[#18181b] border-[#FA5D00] text-[#FA5D00] shadow-sm"
-                  : "border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:border-zinc-400"
+                  ? "bg-white dark:bg-[#18181b] border-[#7543E3] text-[#7543E3] shadow-sm"
+                  : "border-zinc-200 border-[#CBC3D7] text-zinc-500 hover:border-zinc-400"
               }`}
             >
               <div className="font-sans font-bold text-sm">Instant Online</div>
@@ -839,8 +839,8 @@ export function PricingUpgradePage() {
               onClick={() => setPaymentMethod("upi")}
               className={`p-3.5 rounded-2xl border text-center transition-all cursor-pointer ${
                 paymentMethod === "upi"
-                  ? "bg-white dark:bg-[#18181b] border-[#FA5D00] text-[#FA5D00] shadow-sm"
-                  : "border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:border-zinc-400"
+                  ? "bg-white dark:bg-[#18181b] border-[#7543E3] text-[#7543E3] shadow-sm"
+                  : "border-zinc-200 border-[#CBC3D7] text-zinc-500 hover:border-zinc-400"
               }`}
             >
               <div className="font-sans font-bold text-sm">Scan UPI QR</div>
@@ -851,14 +851,14 @@ export function PricingUpgradePage() {
           {/* Checkout Screen 1: Razorpay Checkout */}
           {paymentMethod === "razorpay" && (
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#121216] border border-zinc-200 dark:border-zinc-800 text-xs font-mono text-zinc-600 dark:text-zinc-400 space-y-2">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[#121216] border border-zinc-200 border-[#CBC3D7] text-xs font-mono text-zinc-600 text-[#494454] space-y-2">
                 <div className="flex justify-between">
                   <span>Selected Tier:</span>
-                  <span className="font-bold text-zinc-900 dark:text-zinc-100">{activePlan.name}</span>
+                  <span className="font-bold text-zinc-900 text-[#15141A]">{activePlan.name}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Billing Frequency:</span>
-                  <span className="capitalize font-bold text-zinc-900 dark:text-zinc-100">{billing}</span>
+                  <span className="capitalize font-bold text-zinc-900 text-[#15141A]">{billing}</span>
                 </div>
                 {discountNum > 0 && (
                   <div className="flex justify-between text-emerald-500 font-bold">
@@ -866,9 +866,9 @@ export function PricingUpgradePage() {
                     <span>-₹{discountNum}</span>
                   </div>
                 )}
-                <div className="flex justify-between border-t border-zinc-100 dark:border-zinc-800 pt-2 text-sm font-bold text-zinc-950 dark:text-zinc-50">
+                <div className="flex justify-between border-t border-zinc-100 border-[#CBC3D7] pt-2 text-sm font-bold text-zinc-950 text-[#15141A]">
                   <span>Total Amount:</span>
-                  <span className="text-[#FA5D00]">₹{finalPriceNum}</span>
+                  <span className="text-[#7543E3]">₹{finalPriceNum}</span>
                 </div>
               </div>
 
@@ -890,7 +890,7 @@ export function PricingUpgradePage() {
                   type="button"
                   onClick={handleRazorpayCheckout}
                   disabled={loadingPay}
-                  className="w-full py-4 rounded-2xl bg-[#FA5D00] text-black font-mono text-sm font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 rounded-2xl bg-[#7543E3] text-black font-mono text-sm font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   <Zap className="w-4 h-4 fill-black" />
                   <span>{loadingPay ? "Initializing Secure Gateway..." : `Proceed to Pay ₹${finalPriceNum}`}</span>
@@ -902,7 +902,7 @@ export function PricingUpgradePage() {
           {/* Checkout Screen 2: Official Razorpay Dynamic QR via API */}
           {paymentMethod === "upi" && (
             <div className="space-y-4 text-center font-mono">
-              <div className="p-6 rounded-2xl bg-white dark:bg-[#121216] border border-zinc-200 dark:border-zinc-800 flex flex-col items-center">
+              <div className="p-6 rounded-2xl bg-white dark:bg-[#121216] border border-zinc-200 border-[#CBC3D7] flex flex-col items-center">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20 text-[11px] font-bold mb-3">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Official Razorpay Dynamic QR API</span>
@@ -912,7 +912,7 @@ export function PricingUpgradePage() {
                 <div className="p-3.5 rounded-2xl bg-white shadow-md border border-zinc-200 relative min-w-[220px] min-h-[220px] flex items-center justify-center">
                   {loadingQr ? (
                     <div className="flex flex-col items-center gap-2 text-zinc-400 text-xs py-10">
-                      <Loader2 className="w-6 h-6 animate-spin text-[#FA5D00]" />
+                      <Loader2 className="w-6 h-6 animate-spin text-[#7543E3]" />
                       <span>Generating Razorpay QR...</span>
                     </div>
                   ) : rzpQrImage ? (
@@ -928,15 +928,15 @@ export function PricingUpgradePage() {
                   )}
                 </div>
 
-                <div className="mt-4 text-xs text-zinc-700 dark:text-zinc-300">
-                  <div className="font-bold text-sm text-[#FA5D00]">₹{finalPriceNum}</div>
+                <div className="mt-4 text-xs text-zinc-700 text-[#494454]">
+                  <div className="font-bold text-sm text-[#7543E3]">₹{finalPriceNum}</div>
                   <div className="text-[11px] text-zinc-400 mt-0.5">
                     Scan with Google Pay, PhonePe, Paytm, CRED or any UPI app
                   </div>
                 </div>
 
                 {/* Live verification status indicator */}
-                <div className="mt-3 flex items-center gap-2 text-[11px] text-zinc-500 font-mono bg-zinc-100 dark:bg-zinc-800/60 px-3 py-1.5 rounded-full">
+                <div className="mt-3 flex items-center gap-2 text-[11px] text-zinc-500 font-mono bg-zinc-100 bg-[#F2EBF9]/60 px-3 py-1.5 rounded-full">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
                   <span>Listening for Razorpay payment... Auto-activates on transfer</span>
                 </div>
@@ -960,7 +960,7 @@ export function PricingUpgradePage() {
                   type="button"
                   onClick={handleCheckQrPaid}
                   disabled={checkingPayment || !rzpQrId}
-                  className="w-full py-4 rounded-2xl bg-[#FA5D00] text-black font-mono text-sm font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 rounded-2xl bg-[#7543E3] text-black font-mono text-sm font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {checkingPayment ? (
                     <>
@@ -986,34 +986,34 @@ export function PricingUpgradePage() {
 
         {/* FAQ Section */}
         <div className="mt-20 max-w-2xl mx-auto space-y-6">
-          <h3 className="font-serif text-2xl font-bold text-center text-zinc-900 dark:text-zinc-50">
+          <h3 className="font-serif text-2xl font-bold text-center text-zinc-900 text-[#15141A]">
             Frequently Asked Questions
           </h3>
 
           <div className="space-y-4 font-mono text-xs">
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#0c0c0e] border border-zinc-200 dark:border-zinc-800">
-              <div className="font-bold text-zinc-900 dark:text-zinc-100 mb-1">
+            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#0c0c0e] border border-zinc-200 border-[#CBC3D7]">
+              <div className="font-bold text-zinc-900 text-[#15141A] mb-1">
                 How does the Blue Tick verification work?
               </div>
-              <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed font-sans">
+              <p className="text-zinc-500 text-[#494454] leading-relaxed font-sans">
                 Upon payment confirmation, your Reco Labs user record is permanently stamped with verified status. The official 12-scalloped seal badge renders instantly across your profile, network avatar cloud, and any project or startup you post.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#0c0c0e] border border-zinc-200 dark:border-zinc-800">
-              <div className="font-bold text-zinc-900 dark:text-zinc-100 mb-1">
+            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#0c0c0e] border border-zinc-200 border-[#CBC3D7]">
+              <div className="font-bold text-zinc-900 text-[#15141A] mb-1">
                 Can I pin my startup to #1 on the Founder Network?
               </div>
-              <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed font-sans">
+              <p className="text-zinc-500 text-[#494454] leading-relaxed font-sans">
                 Yes! Both Verified Pro and Founder Pass members enjoy complimentary project spotlight pinning. You can pin your project directly from the startup card or modal with 0 extra charges.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#0c0c0e] border border-zinc-200 dark:border-zinc-800">
-              <div className="font-bold text-zinc-900 dark:text-zinc-100 mb-1">
+            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#0c0c0e] border border-zinc-200 border-[#CBC3D7]">
+              <div className="font-bold text-zinc-900 text-[#15141A] mb-1">
                 What if I pay using UPI QR code?
               </div>
-              <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed font-sans">
+              <p className="text-zinc-500 text-[#494454] leading-relaxed font-sans">
                 The dynamic UPI QR code encodes your exact builder reference. When you complete the transfer and tap "I Have Paid", your account is activated immediately. The webhook also verifies incoming transfers automatically.
               </p>
             </div>
