@@ -532,8 +532,8 @@ export function HomePage() {
 
       {/* Clean White Middle Band: Featured Repositories & Vaults */}
       <section id="repositories" className="bg-white text-[#15141A] py-20 lg:py-24 px-6 lg:px-16">
-        <div className="max-w-7xl mx-auto flex flex-col gap-8">
-          <div className="flex flex-col items-center text-center gap-4 max-w-5xl mx-auto">
+        <div className="w-full max-w-7xl mx-auto flex flex-col gap-8 min-w-0">
+          <div className="w-full min-w-0 flex flex-col items-center text-center gap-4 max-w-5xl mx-auto">
             <span className="font-mono text-xs uppercase tracking-widest text-[#5C22CA] font-semibold">
               FEATURED REPOSITORIES &amp; VAULTS
             </span>
@@ -542,7 +542,7 @@ export function HomePage() {
             </h2>
 
             {/* Interactive Vault Switcher Pills */}
-            <div className="flex items-center justify-start sm:justify-center gap-2.5 pt-2 w-full overflow-x-auto flex-nowrap pb-1" role="tablist" aria-label="Reco Labs divisions">
+            <div className="w-full max-w-full min-w-0 flex items-center justify-start sm:justify-center gap-2.5 pt-2 overflow-x-auto flex-nowrap pb-2" role="tablist" aria-label="Reco Labs divisions">
               {(
                 [
                   {
