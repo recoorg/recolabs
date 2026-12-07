@@ -48,15 +48,18 @@ export function FooterWrapper() {
       id="footer"
       className="relative overflow-hidden bg-[#210340] text-white rounded-t-[40px] sm:rounded-t-[48px] pt-24 sm:pt-28 pb-12 px-6 lg:px-16 mt-8 font-pixel"
     >
-      {/* Christmas String Lights draped across top of Footer */}
-      <div className="absolute top-0 inset-x-0 h-[380px] sm:h-[440px] z-0 pointer-events-auto">
+      {/* Christmas String Lights along a linear top line at Footer */}
+      <div className="absolute top-0 inset-x-0 h-52 sm:h-56 z-0 pointer-events-auto">
         <StringLights
           theme="dark"
           twinkle={true}
           colors={["#FFBD4F", "#7543E3", "#FF4D6D", "#22C55E", "#C7A8FF"]}
           count={26}
-          sag={0.16}
-          glow={1.15}
+          sag={0}
+          depth={0}
+          swing={0.25}
+          bulbSize={0.85}
+          glow={1.1}
           brightness={1.1}
           wireColor="#15141A"
         />

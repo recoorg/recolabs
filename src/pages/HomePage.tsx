@@ -178,7 +178,7 @@ export function HomePage() {
   const currentVault = VAULTS[activeVault]
 
   return (
-    <div className="w-full bg-white text-[#15141A] selection:bg-[#FFBD4F] selection:text-[#15141A]">
+    <div className="w-full max-w-full overflow-x-hidden bg-white text-[#15141A] selection:bg-[#FFBD4F] selection:text-[#15141A]">
       {/* Upper Deep-Plum Band */}
       <div className="bg-[#210340] rounded-b-[48px] sm:rounded-b-[64px] pb-20 lg:pb-24 overflow-hidden">
         {/* Hero Rectangle with Sweeping Bottom Curves */}
@@ -259,18 +259,17 @@ export function HomePage() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                <div className="lg:col-span-7 bg-[#210340] min-h-[280px] lg:min-h-full">
+                <div className="lg:col-span-7 bg-[#210340] min-h-[240px] sm:min-h-[280px] lg:min-h-full min-w-0">
                   <img
-                    src="https://lh3.googleusercontent.com/aida/ALJJyrCYZdBqYgwZY7M8ky3ute6p-YwrsQLHtjJyT4rjnaVoUHKJozdOqVQmXs9MyevgCFoRU7EZWtmFVWfuXTWEziQcbQHJlRf8Y7bbsYoewlI5gZ7onV62LA6oxGWvQgGJ1cuHerB35h6jgfMRYYuziKBOWRN81pwufo8luGVVkUrAGxfe1oF7VmNGF_XsJ3uj8t2J5lo2H23ce8a7mEUDbI2HeqlClQ0--VUlP84SnBH_eE9-AG95CYLATidqR5WHaciY"
-                    onError={(e) => {
-                      e.currentTarget.src = "/twitter-image.png"
-                    }}
+                    src="/twitter-image.png"
+                    loading="eager"
+                    fetchPriority="high"
                     alt="Reco Labs open builder collective editorial illustration"
                     className="w-full h-full object-cover"
                   />
                 </div>
 
-                <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-white">
+                <div className="lg:col-span-5 min-w-0 p-6 sm:p-8 flex flex-col justify-between gap-6 bg-white">
                   <div className="flex flex-col gap-2">
                     <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5C22CA]">
                       ECOSYSTEM TELEMETRY

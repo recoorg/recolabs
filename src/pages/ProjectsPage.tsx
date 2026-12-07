@@ -110,8 +110,8 @@ export function ProjectsPage() {
 
   return (
     <div className="min-h-screen bg-white text-[#15141A] pb-24">
-      {/* Deep Plum Header Band */}
-      <div className="bg-gradient-to-b from-[#210340] via-[#3A0F6E] to-[#592ACB] rounded-b-[48px] border-b border-[#7543E3] pt-32 sm:pt-36 pb-14 px-4 sm:px-8 text-white">
+      {/* Black Hero Band */}
+      <div className="bg-gradient-to-b from-[#09090b] via-[#121215] to-[#18181b] rounded-b-[48px] border-b border-[#27272a] pt-32 sm:pt-36 pb-14 px-4 sm:px-8 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#7543E3] bg-[#210340] font-mono text-[11px] font-bold uppercase tracking-wider text-[#FFBD4F] shadow-sm mb-4">
             <span className="w-2 h-2 rounded-full bg-[#FFBD4F] animate-pulse" />

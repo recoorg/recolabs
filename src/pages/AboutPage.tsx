@@ -14,8 +14,8 @@ export function AboutPage() {
 
   return (
     <div className="relative w-full pb-20 bg-white overflow-hidden">
-      {/* Deep Plum Header Band */}
-      <div className="bg-gradient-to-b from-[#210340] via-[#3A0F6E] to-[#592ACB] rounded-b-[48px] border-b border-[#7543E3] pt-32 sm:pt-36 pb-14 px-6 sm:px-8 text-white">
+      {/* Black Hero Band */}
+      <div className="bg-gradient-to-b from-[#09090b] via-[#121215] to-[#18181b] rounded-b-[48px] border-b border-[#27272a] pt-32 sm:pt-36 pb-14 px-6 sm:px-8 text-white">
         <div className="max-w-3xl mx-auto text-center">
           <span className="font-mono text-xs uppercase tracking-widest text-[#FFBD4F] font-semibold">
             FOUNDERS &amp; ORIGINS

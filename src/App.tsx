@@ -92,9 +92,38 @@ function GlobalOAuthListener() {
 
 function AppContent() {
   const location = useLocation()
+  const [heroImageReady, setHeroImageReady] = React.useState(false)
+
+  React.useEffect(() => {
+    let settled = false
+    const done = () => {
+      if (!settled) {
+        settled = true
+        setHeroImageReady(true)
+      }
+    }
+    const img = new Image()
+    img.onload = done
+    img.onerror = done
+    img.src = "/twitter-image.png"
+    if (img.complete) done()
+    const fallback = window.setTimeout(done, 1500)
+    return () => window.clearTimeout(fallback)
+  }, [])
+
+  if (!heroImageReady) {
+    return (
+      <div className="min-h-screen w-full bg-[#09090b] text-white flex flex-col items-center justify-center gap-4">
+        <img src="/logo-white.png" alt="Reco Labs" className="h-10 w-auto animate-pulse" />
+        <span className="font-mono text-xs tracking-widest uppercase text-[#C7A8FF]">
+          Loading Reco Labs...
+        </span>
+      </div>
+    )
+  }
 
   return (
-    <div className="relative w-full font-sans selection:bg-[#FFBD4F] selection:text-[#15141A] bg-white min-h-screen flex flex-col justify-between">
+    <div className="relative w-full overflow-x-clip font-sans selection:bg-[#FFBD4F] selection:text-[#15141A] bg-white min-h-screen flex flex-col justify-between">
       {/* Floating Pill Navigation */}
       <Navbar />
 

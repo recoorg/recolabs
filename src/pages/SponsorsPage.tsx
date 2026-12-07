@@ -145,24 +145,17 @@ export function SponsorsPage() {
   const communitySponsors = sponsors.filter((s) => s.tier === "community")
 
   return (
-    <div className="relative w-full pt-32 sm:pt-36 pb-24 px-6 sm:px-8 bg-transparent overflow-hidden">
-      {/* Seamless ambient blurred glow */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 -right-40 w-[600px] h-[600px] bg-[#7543E3]/[0.025] dark:bg-[#7543E3]/[0.035] rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-1/3 -left-40 w-[600px] h-[600px] bg-[#7543E3]/[0.04] dark:bg-[#7543E3]/[0.03] rounded-full blur-3xl pointer-events-none" />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-6xl">
-        
-        {/* Page Header */}
-        <div className="text-center max-w-3xl mx-auto pb-12 border-b editorial-hairline">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#7543E3] font-semibold">
-            SPONSORSHIPS & PARTNERSHIPS
+    <div className="relative w-full pb-24 bg-white overflow-hidden">
+      {/* Black Hero Band */}
+      <div className="bg-gradient-to-b from-[#09090b] via-[#121215] to-[#18181b] rounded-b-[48px] border-b border-[#27272a] pt-32 sm:pt-36 pb-14 px-6 sm:px-8 text-white">
+        <div className="text-center max-w-3xl mx-auto">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#FFBD4F] font-semibold">
+            SPONSORSHIPS &amp; PARTNERSHIPS
           </span>
-          <h1 className="mt-4 font-serif text-5xl sm:text-7xl lg:text-8xl text-zinc-950 text-[#15141A] font-normal tracking-tight">
-            Sponsors & Partners<span className="text-[#7543E3]">.</span>
+          <h1 className="mt-4 font-serif text-5xl sm:text-7xl lg:text-8xl text-white font-normal tracking-tight leading-none">
+            Sponsors &amp; Partners.
           </h1>
-          <p className="mt-4 font-sans text-base sm:text-lg text-zinc-600 text-[#494454] font-normal leading-relaxed">
+          <p className="mt-4 font-mono text-sm sm:text-base text-[#C7A8FF] font-normal leading-relaxed">
             Backing open hardware labs, beginner toolchains, and global weekend hack sprints. Zero corporate overhead—every dollar goes directly to physical parts and student build grants.
           </p>
 
@@ -170,14 +163,14 @@ export function SponsorsPage() {
           <div className="mt-8 flex flex-wrap justify-center items-center gap-3">
             <a
               href={`mailto:${sponsorEmail}?subject=Sponsoring%20Reco%20Labs&body=Hi%20Aditya%2C%0A%0AWe%20would%20love%20to%20become%20a%20sponsor%20for%20Reco%20Labs.%20Here%20are%20the%20details%3A`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#7543E3] text-black font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFBD4F] text-[#15141A] font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-sm cursor-pointer"
             >
-              <Heart className="w-3.5 h-3.5 fill-black" />
+              <Heart className="w-3.5 h-3.5 fill-[#15141A]" />
               <span>Sponsor Reco Labs</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
-            <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border editorial-hairline bg-zinc-50 bg-[#F8F1FF] font-mono text-xs text-zinc-700 text-[#494454] shadow-sm">
+            <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#27272a] bg-[#18181b] font-mono text-xs text-[#C7A8FF] shadow-sm">
               <Mail className="w-3.5 h-3.5 text-[#7543E3] flex-none" />
               <a href={`mailto:${sponsorEmail}`} className="hover:text-[#7543E3] transition-colors">
                 {sponsorEmail}
@@ -193,6 +186,9 @@ export function SponsorsPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-8 mt-10">
 
         {/* Tier 1: Founding Partners */}
         <div className="mt-20">

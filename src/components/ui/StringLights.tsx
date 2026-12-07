@@ -687,7 +687,8 @@ const StringLights = ({
       left.set(-reachX * kl, sy * kl, zl);
       right.set(reachX * kr, sy * kr, zr);
       const span = left.distanceTo(right);
-      segment = (span * (1.02 + Math.max(0, Math.min(1, s)) * 0.2)) / (total - 1);
+      const factor = s <= 0 ? 1.0005 : 1.02 + Math.max(0, Math.min(1, s)) * 0.2;
+      segment = (span * factor) / (total - 1);
     };
 
     const place = (falling: boolean) => {
@@ -739,9 +740,10 @@ const StringLights = ({
     };
 
     const physics = (dt: number) => {
-      const { swing: sw } = live.current;
+      const { swing: sw, sag: s } = live.current;
+      const straight = s <= 0;
       const damp = 0.9965 - (1 - Math.max(0, Math.min(1, sw))) * 0.012;
-      const g = GRAVITY * dt * dt;
+      const g = (straight ? 0 : GRAVITY) * dt * dt;
       for (let i = 1; i < total - 1; i++) {
         const k = i * 3;
         const vx = (pos[k] - prev[k]) * damp;
@@ -751,7 +753,7 @@ const StringLights = ({
         prev[k + 1] = pos[k + 1];
         prev[k + 2] = pos[k + 2];
         pos[k] += vx;
-        pos[k + 1] += vy + g;
+        pos[k + 1] += vy + g + (straight ? (left.y - pos[k + 1]) * 0.12 : 0);
         pos[k + 2] += vz;
       }
       pos[0] = left.x;
